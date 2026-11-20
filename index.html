@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business &amp; Marketing Bachelor Shortlist — Sept 2027</title>
+<meta name="theme-color" content="#faf9f5">
+<style>
+:root{--color-fg:#1f1e1d;--color-fg-muted:#6b6a68;--color-bg:#faf9f5;--color-panel:#ffffff;--color-border-line:#e5e3dc;--color-warn:#b5651d;--color-bad:#b3261e;
+--font-anthropic-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
+--cds-font-size-caption:12px;--cds-font-size-body:15px;--cds-font-size-heading:17px;--cds-font-size-title:26px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:12px;--cds-gap-lg:20px;--cds-gap-xl:28px;--cds-pad-sm:6px;--cds-pad-md:12px;--cds-pad-lg:16px;--cds-radius:12px;
+--cds-dur-slow:.45s;--cds-ease-out:cubic-bezier(.2,.8,.2,1);--cds-text-secondary:#6b6a68;--cds-surface-popover:#fff;--cds-border:#ddd;--cds-shadow-popover:0 6px 24px rgba(0,0,0,.14);
+--c1:#3a6ea5;--c2:#4f9d69;--c3:#e08a3c;--c4:#9c755f}
+@media (prefers-color-scheme: dark){:root{--color-fg:#ecebe7;--color-fg-muted:#a3a19c;--color-bg:#1c1b1a;--color-panel:#262523;--color-border-line:#3a3936;--color-warn:#e8a15c;--color-bad:#f08a80;--cds-text-secondary:#a3a19c;--cds-surface-popover:#2c2b29;--cds-border:#444;--c1:#6fa0d8;--c2:#73c08c;--c3:#f0a35e;--c4:#c39a85}}
+html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);-webkit-text-size-adjust:100%}
+#dash-root{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+a{color:var(--c1)}
+.dash-select{font:inherit;font-size:14px;padding:6px 28px 6px 10px;border:1px solid var(--color-border-line);border-radius:8px;background-color:var(--color-panel);color:var(--color-fg)}
+.dash-skeleton{color:transparent!important;background:var(--color-border-line);border-radius:4px}
+.site-foot{max-width:1240px;margin:0 auto;padding:0 16px 32px;font-size:12px;color:var(--color-fg-muted)}
+@media (max-width:600px){:root{--cds-font-size-title:22px}.us-controls{gap:8px!important}.us-control{flex:1 1 45%}.dash-select{width:100%}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+
+<script>
+(function(){
+  const store = {}; const draws = {}; const calcs = {};
+  const dash = window.dash = {
+    colors: ['var(--c1)','var(--c2)','var(--c3)','var(--c4)'],
+    data(id){
+      if (calcs[id]) {
+        const c = calcs[id]; const ins = c.inputs.map((i) => dash.data(i));
+        if (ins.some((x) => x.status !== 'ok')) return { status: ins.some((x) => x.status === 'error') ? 'error' : 'loading', data: null };
+        try { return { status: 'ok', data: c.fn(...ins.map((x) => x.data)) }; } catch (e) { console.error(e); return { status: 'error', data: null }; }
+      }
+      return store[id] || { status: 'loading', data: [] };
+    },
+    calc(id, spec){ calcs[id] = spec; },
+    draw(name, fn){
+      if (fn) { draws[name] = fn; return; }
+      document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => { try { draws[name](el); } catch (e) { console.error(e); } });
+    },
+    onData(fn){ fn(); },
+    _runAll(){ Object.keys(draws).forEach((n) => dash.draw(n)); }
+  };
+  window.__loadData = async () => {
+    for (const id of ['programs', 'deadlines']) {
+      try { store[id] = { status: 'ok', data: window.__INLINE[id] }; }
+      catch (e) { store[id] = { status: 'error', data: [] }; }
+    }
+    dash._runAll();
+  };
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => dash._runAll(), 150); });
+})();
+</script>
+
+</head>
+<body>
+<div id="dash-root">
+<style>
+.us-page{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.us-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.us-lede{margin:var(--cds-gap-sm) 0 0;color:var(--color-fg-muted);max-width:78ch}
+.us-lede b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.us-controls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);align-items:flex-end}
+.us-control{display:flex;flex-direction:column;gap:var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.us-check{display:flex;align-items:center;gap:6px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);padding-bottom:6px}
+.us-count{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
+.us-grid{overflow-anchor:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:var(--cds-gap-md);min-height:240px;align-items:start}
+.us-win{position:relative;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden;cursor:pointer;height:236px;display:flex;flex-direction:column;outline:none}
+.us-win:focus-visible{box-shadow:0 0 0 2px var(--color-fg-muted)}
+.us-win:hover{border-color:var(--color-fg-muted)}
+.us-cover{position:relative;height:50%;flex:none;overflow:hidden;background:var(--color-bg)}
+.us-cover-img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.32;transform:scale(1.12)}
+.us-tierbar{position:absolute;left:0;right:0;bottom:0;height:3px}
+.us-badges{position:absolute;left:var(--cds-pad-md);top:var(--cds-pad-sm);right:44px;display:flex;flex-wrap:wrap;gap:4px}
+.us-badge{font-size:var(--cds-font-size-caption);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:999px;padding:0 8px;color:var(--color-fg)}
+.us-badge-late{color:var(--color-warn);border-color:var(--color-warn)}
+.us-close{position:absolute;top:var(--cds-pad-sm);right:var(--cds-pad-sm);width:32px;height:32px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);font-size:18px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center}
+.us-win-body{padding:var(--cds-pad-md);display:flex;flex-direction:column;gap:2px;flex:1;min-height:0}
+.us-win-name{font-weight:var(--cds-font-weight-medium);line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.us-win-meta{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.us-win-facts{display:flex;gap:var(--cds-gap-md);margin-top:auto;font-variant-numeric:tabular-nums}
+.us-fact-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.us-fact-v{font-weight:var(--cds-font-weight-medium)}
+.us-soon{color:var(--color-warn)}
+.us-detail{display:none}
+.us-win.is-open{grid-column:1/-1;height:auto;min-height:92vh;cursor:default}
+.us-win.is-open .us-cover{height:50vh;cursor:zoom-out}
+.us-win.is-open .us-cover-img{opacity:1;transform:scale(1)}
+.us-win.is-open .us-close{display:inline-flex}
+.us-win.is-open .us-win-facts{display:none}
+.us-win.is-open .us-win-name{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);-webkit-line-clamp:unset}
+.us-win.is-open .us-win-meta{white-space:normal;font-size:var(--cds-font-size-body)}
+.us-win.is-open .us-detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--cds-gap-lg);padding:0 var(--cds-pad-md) var(--cds-pad-lg)}
+.us-sec h4{margin:0 0 var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);text-transform:uppercase;letter-spacing:.04em;font-weight:var(--cds-font-weight-medium)}
+.us-sec + .us-sec{margin-top:var(--cds-gap-md)}
+.us-sec ul{margin:0;padding-left:1.1em}
+.us-sec li{margin:3px 0}
+.us-sec p{margin:0}
+.us-fees{display:grid;grid-template-columns:1fr 1fr;gap:var(--cds-gap-sm);margin-bottom:var(--cds-gap-xs)}
+.us-fee{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md)}
+.us-fee.us-active{border-color:var(--color-fg-muted)}
+.us-fee-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.us-fee-v{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-heading);font-variant-numeric:tabular-nums}
+.us-small{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.us-warn{font-size:var(--cds-font-size-caption);color:var(--color-warn)}
+.us-fit{font-style:italic}
+.us-more{border-top:1px solid var(--color-border-line);padding-top:var(--cds-gap-md)}
+.us-more summary{cursor:pointer;font-weight:var(--cds-font-weight-medium)}
+.us-more[open] summary{margin-bottom:var(--cds-gap-md)}
+.us-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-md);max-width:80ch}
+.us-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.us-sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.us-chart{position:relative;min-height:300px}
+.us-chart svg text{font-family:var(--font-anthropic-sans)}
+.us-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md);font-size:var(--cds-font-size-caption);max-width:280px;z-index:5}
+.us-tip-muted{color:var(--cds-text-secondary)}
+.us-tablewrap{overflow-x:auto}
+.us-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.us-table th{text-align:left;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);padding:var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.us-table td{padding:var(--cds-pad-sm);border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.us-table td.us-num{white-space:nowrap}
+.us-notes ul{padding-left:1.1em}
+.us-notes li{margin:var(--cds-gap-xs) 0}
+.us-err{color:var(--color-bad)}
+@media (prefers-reduced-motion: no-preference){
+  .us-cover{transition:height var(--cds-dur-slow) var(--cds-ease-out)}
+  .us-cover-img{transition:opacity var(--cds-dur-slow) var(--cds-ease-out),transform var(--cds-dur-slow) var(--cds-ease-out)}
+  .us-win:hover .us-cover-img{opacity:.5}
+  .us-win.is-open:hover .us-cover-img{opacity:1}
+}
+</style>
+
+<div class="us-page">
+  <header id="overview">
+    <h1 class="us-title">Business &amp; marketing bachelors still open for September 2027</h1>
+    <p class="us-lede"><b data-draw="open-count" data-source="summary" data-field="open_programmes" data-row="0" class="dash-skeleton">—</b> programmes are still open before their first selection round. <b data-draw="late-count" data-source="summary" data-field="late_programmes" data-row="0" class="dash-skeleton">—</b> more already ran a round and are hidden. The next deadline, <b data-draw="next-event" data-source="summary" data-field="next_event" data-row="0" class="dash-skeleton">—</b>, is in <b data-draw="next-days" data-source="summary" data-field="days_left" data-row="0" class="dash-skeleton">—</b> days. Press a school to open it.</p>
+  </header>
+
+  <div class="us-controls" id="controls">
+    <label class="us-control">Passport
+      <select class="dash-select" id="cit-select" aria-label="Passport">
+        <option value="eu">Hungarian (EU) + Serbian</option>
+        <option value="rs">Serbian only</option>
+      </select>
+    </label>
+    <label class="us-control">Region
+      <select class="dash-select" id="region-select" aria-label="Region">
+        <option value="">All regions</option>
+        <option value="Central &amp; Eastern Europe">Central &amp; Eastern Europe</option>
+        <option value="Serbia (home)">Serbia (home)</option>
+        <option value="Western &amp; Southern Europe">Western &amp; Southern Europe</option>
+        <option value="Nordics">Nordics</option>
+      </select>
+    </label>
+    <label class="us-control">Language
+      <select class="dash-select" id="lang-select" aria-label="Teaching language">
+        <option value="">Any language</option>
+        <option value="English">English</option>
+        <option value="Hungarian">Hungarian</option>
+        <option value="Serbian">Serbian</option>
+      </select>
+    </label>
+    <label class="us-control">Focus
+      <select class="dash-select" id="focus-select" aria-label="Programme focus">
+        <option value="">All focuses</option>
+        <option value="Marketing-focused">Marketing-focused</option>
+        <option value="General business">General business</option>
+        <option value="International business">International business</option>
+        <option value="Business + tech">Business + tech</option>
+        <option value="Computer science">Computer science</option>
+      </select>
+    </label>
+    <label class="us-control">Reputation
+      <select class="dash-select" id="tier-select" aria-label="Minimum reputation tier">
+        <option value="4">All tiers</option>
+        <option value="1">Top European brands</option>
+        <option value="2">Top + strong international</option>
+        <option value="3">Exclude local options</option>
+      </select>
+    </label>
+    <label class="us-control">Sort
+      <select class="dash-select" id="sort-select" aria-label="Sort schools">
+        <option value="tier">Reputation</option>
+        <option value="deadline">Nearest deadline</option>
+        <option value="tuition">Lowest tuition</option>
+      </select>
+    </label>
+    <label class="us-check"><input type="checkbox" id="late-check"> Show schools whose first round already passed</label>
+  </div>
+
+  <section id="schools">
+    <p class="us-count" data-draw="card-count">—</p>
+    <div class="us-grid" data-draw="cards" data-source="programs program_days"></div>
+  </section>
+
+  <details class="us-more" id="deadline-list">
+    <summary>Deadline timeline</summary>
+    <p class="us-note">Upcoming dates for schools that are still open. "Expected" dates follow the 2026 calendar.</p>
+    <div class="us-tablewrap">
+      <table class="us-table" data-source="deadlines" data-row-key="key">
+        <thead><tr>
+          <th data-field="date">Date</th>
+          <th data-source="deadline_days" data-field="days_left">Days left</th>
+          <th data-field="uni">School</th>
+          <th data-field="event">What's due</th>
+        </tr></thead>
+        <tbody data-draw="deadline-rows"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="us-more" id="tuition">
+    <summary>Tuition comparison</summary>
+    <p class="us-note">Yearly tuition in euros for the passport picked above, for the schools currently shown, cheapest first. Colour shows reputation tier. Living costs aren't included.</p>
+    <div class="us-legend" id="tier-legend">
+      <span><span class="us-sw" data-tier-swatch="1"></span>Top European brand</span>
+      <span><span class="us-sw" data-tier-swatch="2"></span>Strong international / national leader</span>
+      <span><span class="us-sw" data-tier-swatch="3"></span>Good regional school</span>
+      <span><span class="us-sw" data-tier-swatch="4"></span>Local option</span>
+    </div>
+    <div class="us-chart" data-draw="chart" data-source="programs"></div>
+  </details>
+
+  <details class="us-more us-notes" id="notes">
+    <summary>Notes</summary>
+    <ul>
+      <li><b>Your situation (Hungarian + Serbian citizen).</b> You pay EU fees in the EU and domestic fees in Serbia. As a Hungarian citizen you can compete for free state or Corvinus Scholarship places through felvi.hu (around 15 February). Stipendium Hungaricum isn't open to Hungarian citizens.</li>
+      <li><b>Hidden because a selection round already ran:</b> Bocconi (Early Session results 11 Nov), IE (Round 1 closed 6 Nov), ESCP (first round closed 18 Nov), Esade and Frankfurt School (rolling decisions since autumn). Tick the box above to see them.</li>
+      <li><b>Photos.</b> Real photos of each school from Wikimedia Commons, credited on each card. A few show the university's main building rather than the business faculty itself (for example Ljubljana and Bologna); the caption says which.</li>
+      <li><b>Reputation tiers are my judgement.</b> They're based on accreditation (AACSB, EQUIS, AMBA) and national or European standing.</li>
+      <li><b>Sources.</b> Fees and dates come from official pages, checked on 20 November 2026. Each card says when something comes from a brochure or portal, or is still expected.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+window.US = { cit: 'eu', region: '', lang: '', focus: '', tier: 4, sort: 'tier', showLate: false, open: null };
+window.US_fmtEur = (v) => (v === null || v === undefined || v === '') ? 'n/a' : (Number(v) === 0 ? '€0' : '€' + d3.format(',.0f')(Number(v)));
+window.US_fmtDate = (s) => d3.utcFormat('%-d %b %Y')(new Date(s + 'T00:00:00Z'));
+window.US_fmtShort = (s) => d3.utcFormat('%-d %b')(new Date(s + 'T00:00:00Z'));
+window.US_safeUrl = (u) => (typeof u === 'string' && /^https?:/i.test(u)) ? u : null;
+window.US_tierColor = (t) => dash.colors[(Math.max(1, Math.min(4, Number(t))) - 1) % dash.colors.length];
+window.US_field = () => window.US.cit === 'eu' ? 'tuition_eu' : 'tuition_rs';
+window.US_val = (p, f) => (p[f] === null || p[f] === undefined) ? Infinity : Number(p[f]);
+window.US_filter = (rows) => rows.filter((p) =>
+  (window.US.showLate || !p.late) &&
+  (!window.US.region || p.region === window.US.region) &&
+  (!window.US.lang || p.lang_group === window.US.lang) &&
+  (!window.US.focus || p.focus === window.US.focus) &&
+  (Number(p.tier) <= Number(window.US.tier)));
+
+window.US_cover = (p) => {
+  let h = 2166136261;
+  for (const c of String(p.id)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const rnd = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; };
+  const pal = {
+    'Hungary': ['#f6d7a7', '#e98b6d', '#7d4e57', '#3b2c35', '#fff4d6'],
+    'Slovenia': ['#cfe8f3', '#7fb3d5', '#4f6d7a', '#22313f', '#ffffff'],
+    'Croatia': ['#d9ecf2', '#86b6c9', '#5b6c8f', '#2a3550', '#fff8e7'],
+    'Czechia': ['#f3e1c7', '#d69a6c', '#8a5a44', '#3e2a22', '#fff1d0'],
+    'Poland': ['#ece3f0', '#b49fc6', '#6c5b7b', '#2f2a3a', '#ffffff'],
+    'Austria': ['#fde2e4', '#e5989b', '#6d6875', '#2b2d42', '#fff5f5'],
+    'Serbia': ['#ffe0c2', '#f4a259', '#5b8e7d', '#244b46', '#fff3e0'],
+    'Switzerland': ['#e3f2fd', '#90caf9', '#5c7a99', '#263445', '#ffffff'],
+    'Italy': ['#fbe7c6', '#f4a261', '#9c6644', '#3d2b1f', '#fff7e6'],
+    'Spain': ['#ffe5b4', '#ff9f68', '#a0522d', '#3d1f12', '#fff2d9'],
+    'Portugal': ['#fff1c1', '#f9c74f', '#277da1', '#13334c', '#ffffff'],
+    'Germany': ['#e8eaf6', '#9fa8da', '#5c6bc0', '#1a237e', '#ffffff'],
+    'Netherlands': ['#e0f7fa', '#80deea', '#ef8354', '#2d3142', '#ffffff'],
+    'Denmark': ['#e6f0ff', '#a5c4f0', '#4a6fa5', '#1c2e4a', '#ffffff'],
+    'Sweden': ['#e8f4f8', '#9ec9e2', '#3d5a80', '#1b263b', '#fffbe6'],
+    'Finland': ['#eef7ff', '#b3d4f5', '#4a7ba7', '#14213d', '#ffffff']
+  };
+  const key = Object.keys(pal).find((k) => String(p.country).indexOf(k) >= 0) || 'Germany';
+  const [s1, s2, far, near, sun] = pal[key];
+  const W = 800, H = 400;
+  const layer = (base, minH, maxH, color, windows) => {
+    let x = -10, out = '';
+    while (x < W) {
+      const w = 34 + rnd() * 70, bh = minH + rnd() * (maxH - minH), y = H - bh, r = rnd();
+      out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(w + 1).toFixed(1)}" height="${bh.toFixed(1)}" fill="${color}"/>`;
+      if (r < 0.18) out += `<path d="M${x.toFixed(1)} ${y.toFixed(1)} L${(x + w / 2).toFixed(1)} ${(y - 26 - rnd() * 30).toFixed(1)} L${(x + w).toFixed(1)} ${y.toFixed(1)} Z" fill="${color}"/>`;
+      else if (r < 0.3) out += `<circle cx="${(x + w / 2).toFixed(1)}" cy="${y.toFixed(1)}" r="${(w / 3).toFixed(1)}" fill="${color}"/>`;
+      else if (r < 0.38) out += `<rect x="${(x + w / 2 - 3).toFixed(1)}" y="${(y - 50 - rnd() * 40).toFixed(1)}" width="6" height="90" fill="${color}"/>`;
+      if (windows) {
+        for (let wy = y + 12; wy < H - 14; wy += 18) for (let wx = x + 8; wx < x + w - 10; wx += 14) if (rnd() < 0.35) out += `<rect x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" width="5" height="7" fill="${sun}" opacity="0.55"/>`;
+      }
+      x += w + rnd() * 6;
+    }
+    return out;
+  };
+  const sx = 120 + rnd() * 560, sy = 70 + rnd() * 80;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s1}"/><stop offset="1" stop-color="${s2}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/><circle cx="${sx.toFixed(0)}" cy="${sy.toFixed(0)}" r="46" fill="${sun}" opacity="0.85"/>${layer(0, 120, 230, far, false)}${layer(0, 50, 150, near, true)}</svg>`;
+  return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
+};
+
+dash.calc('summary', {
+  inputs: ['programs', 'deadlines'],
+  title: 'Shortlist summary',
+  description: 'Counts programmes still open and those whose first round already passed, and finds the next upcoming deadline from today.',
+  fn: (programs, deadlines) => {
+    const today = Date.now();
+    const next = deadlines
+      .map((d) => ({ ...d, t: Date.parse(d.date + 'T00:00:00Z') }))
+      .filter((d) => d.t + 864e5 > today)
+      .sort((a, b) => a.t - b.t)[0] || null;
+    return [{
+      open_programmes: programs.filter((p) => !p.late).length,
+      late_programmes: programs.filter((p) => p.late).length,
+      next_event: next ? next.uni + ' – ' + next.event : 'none',
+      days_left: next ? Math.max(0, Math.ceil((next.t - today) / 864e5)) : null
+    }];
+  }
+});
+
+dash.calc('program_days', {
+  inputs: ['programs'],
+  title: 'Days until each main deadline',
+  description: 'Whole days from today until each programme\'s main deadline (blank where no date is published).',
+  fn: (programs) => programs.map((p) => ({
+    id: p.id,
+    days_left: p.deadline ? Math.ceil((Date.parse(p.deadline + 'T00:00:00Z') - Date.now()) / 864e5) : null
+  }))
+});
+
+dash.calc('deadline_days', {
+  inputs: ['deadlines'],
+  title: 'Days until each deadline',
+  description: 'Whole days from today until each deadline date.',
+  fn: (deadlines) => deadlines.map((d) => ({
+    key: d.key,
+    days_left: Math.ceil((Date.parse(d.date + 'T00:00:00Z') - Date.now()) / 864e5)
+  }))
+});
+</script>
+
+<script>
+(function () {
+  const redraw = () => ['cards', 'card-count', 'chart'].forEach((n) => dash.draw(n));
+  const bind = (sel, key, num) => document.querySelectorAll(sel).forEach((s) => {
+    s.value = String(window.US[key]);
+    s.addEventListener('change', () => { window.US[key] = num ? Number(s.value) : s.value; redraw(); });
+  });
+  bind('#cit-select', 'cit');
+  bind('#region-select', 'region');
+  bind('#lang-select', 'lang');
+  bind('#focus-select', 'focus');
+  bind('#tier-select', 'tier', true);
+  bind('#sort-select', 'sort');
+  document.querySelectorAll('#late-check').forEach((c) => {
+    c.checked = window.US.showLate;
+    c.addEventListener('change', () => { window.US.showLate = c.checked; redraw(); });
+  });
+  document.querySelectorAll('[data-tier-swatch]').forEach((el) => { el.style.background = window.US_tierColor(el.getAttribute('data-tier-swatch')); });
+
+  const summaryText = (name, getter) => dash.draw(name, (el) => {
+    const s = dash.data('summary');
+    if (s.status === 'loading') { el.textContent = '—'; return; }
+    el.classList.remove('dash-skeleton');
+    if (s.status !== 'ok' || !s.data || !s.data[0]) { el.textContent = '—'; return; }
+    el.textContent = getter(s.data[0]);
+  });
+  summaryText('open-count', (r) => String(r.open_programmes));
+  summaryText('late-count', (r) => String(r.late_programmes));
+  summaryText('next-event', (r) => r.next_event);
+  summaryText('next-days', (r) => r.days_left === null ? '—' : String(r.days_left));
+})();
+</script>
+
+<script>
+dash.draw('card-count', (el) => {
+  const r = dash.data('programs');
+  if (r.status !== 'ok') { el.textContent = '—'; return; }
+  el.textContent = `Showing ${window.US_filter(r.data).length} of ${r.data.length} programmes.`;
+});
+
+dash.draw('cards', (grid) => {
+  const r = dash.data('programs');
+  const pd = dash.data('program_days');
+  grid.replaceChildren();
+  if (r.status === 'loading') { grid.classList.add('dash-skeleton'); return; }
+  grid.classList.remove('dash-skeleton');
+  if (r.status === 'error') { const p = document.createElement('p'); p.className = 'us-err'; p.textContent = "Couldn't load the programme data."; grid.append(p); return; }
+  if (r.status !== 'ok') { grid.textContent = '—'; return; }
+
+  const days = new Map((pd.status === 'ok' && pd.data ? pd.data : []).map((x) => [x.id, x.days_left]));
+  const field = window.US_field();
+  const rows = window.US_filter(r.data).slice();
+  const dl = (p) => p.deadline ? p.deadline : '9999';
+  if (window.US.sort === 'tuition') rows.sort((a, b) => window.US_val(a, field) - window.US_val(b, field) || a.tier - b.tier);
+  else if (window.US.sort === 'deadline') rows.sort((a, b) => dl(a).localeCompare(dl(b)));
+  else rows.sort((a, b) => a.tier - b.tier || dl(a).localeCompare(dl(b)));
+  if (!rows.length) { const p = document.createElement('p'); p.className = 'us-note'; p.textContent = 'No schools match these filters.'; grid.append(p); return; }
+
+  const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const mark = (e, f, id) => { e.setAttribute('data-source', 'programs'); e.setAttribute('data-field', f); e.setAttribute('data-where', 'id=' + encodeURIComponent(id)); return e; };
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const setOpen = (win, open) => {
+    grid.querySelectorAll('.us-win.is-open').forEach((w) => { if (w !== win) { w.classList.remove('is-open'); w.setAttribute('aria-expanded', 'false'); } });
+    win.classList.toggle('is-open', open);
+    win.setAttribute('aria-expanded', open ? 'true' : 'false');
+    window.US.open = open ? win.getAttribute('data-id') : null;
+    if (open) { win.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); setTimeout(() => win.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }), reduce ? 0 : 480); }
+  };
+
+  rows.forEach((p) => {
+    const win = mk('article', 'us-win');
+    win.id = 'school-' + p.id;
+    win.setAttribute('data-id', p.id);
+    win.setAttribute('role', 'button');
+    win.setAttribute('tabindex', '0');
+    win.setAttribute('aria-expanded', 'false');
+    win.setAttribute('aria-label', p.short + ' — press to open details');
+
+    // Cover
+    const cover = mk('div', 'us-cover');
+    const img = mk('div', 'us-cover-img');
+    const photo = window.US_safeUrl(p.image) || (typeof p.image === 'string' && p.image.indexOf('/_blob/') === 0 ? p.image : null);
+    img.style.backgroundImage = photo ? 'url("' + photo + '")' : window.US_cover(p);
+    cover.append(img);
+    const bar = mk('div', 'us-tierbar'); bar.style.background = window.US_tierColor(p.tier); cover.append(bar);
+    const badges = mk('div', 'us-badges');
+    const tierShort = { 1: 'Top European brand', 2: 'Strong international', 3: 'Good regional', 4: 'Local option' }[p.tier] || p.tier_label;
+    badges.append(mark(mk('span', 'us-badge', tierShort), 'tier_label', p.id));
+    if (p.late) badges.append(mk('span', 'us-badge us-badge-late', 'First round passed'));
+    cover.append(badges);
+    const close = mk('button', 'us-close', '×');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Close ' + p.short);
+    close.addEventListener('click', (e) => { e.stopPropagation(); setOpen(win, false); win.focus(); });
+    cover.append(close);
+    cover.addEventListener('click', (e) => { if (win.classList.contains('is-open')) { e.stopPropagation(); setOpen(win, false); } });
+    win.append(cover);
+
+    // Compact body
+    const body = mk('div', 'us-win-body');
+    body.append(mark(mk('div', 'us-win-name', p.short), 'short', p.id));
+    body.append(mark(mk('div', 'us-win-meta', p.city + ', ' + p.country + ' · ' + p.language), 'city', p.id));
+    const facts = mk('div', 'us-win-facts');
+    const f1 = mk('div');
+    f1.append(mk('div', 'us-fact-l', 'Tuition / yr'));
+    const fv = mk('div', 'us-fact-v', window.US_fmtEur(p[field]) + (field === 'tuition_rs' && p.rs_cond ? '*' : ''));
+    if (p[field] !== null && p[field] !== undefined) mark(fv, field, p.id);
+    f1.append(fv);
+    const f2 = mk('div');
+    f2.append(mk('div', 'us-fact-l', 'Main deadline'));
+    const n = days.get(p.id);
+    const dv = mk('div', 'us-fact-v');
+    if (p.deadline) {
+      dv.append(document.createTextNode(window.US_fmtShort(p.deadline) + ' · '));
+      const ds = mk('span', n !== undefined && n !== null && n <= 60 ? 'us-soon' : null, n === undefined || n === null ? '—' : String(n));
+      ds.setAttribute('data-source', 'program_days'); ds.setAttribute('data-field', 'days_left'); ds.setAttribute('data-where', 'id=' + encodeURIComponent(p.id));
+      dv.append(ds, document.createTextNode(' days'));
+    } else dv.textContent = 'Check';
+    f2.append(dv);
+    facts.append(f1, f2);
+    body.append(facts);
+    win.append(body);
+
+    // Details (shown when open)
+    const det = mk('div', 'us-detail');
+    const c1 = mk('div'), c2 = mk('div');
+    const sec = (col, title, child) => { const s = mk('div', 'us-sec'); s.append(mk('h4', null, title)); s.append(child); col.append(s); };
+
+    const about = mk('div');
+    about.append(mark(mk('p', null, p.program + ' — ' + p.uni), 'program', p.id));
+    about.append(mark(mk('p', 'us-small', p.reputation), 'reputation', p.id));
+    about.append(mark(mk('p', 'us-small', 'Focus: ' + p.focus + ' · Marketing: ' + p.marketing), 'marketing', p.id));
+    if (p.late) about.append(mark(mk('p', 'us-warn', 'First round already passed: ' + p.late_reason), 'late_reason', p.id));
+    sec(c1, 'About', about);
+
+    const feeWrap = mk('div');
+    const fees = mk('div', 'us-fees');
+    const fee = (label, f) => {
+      const box = mk('div', 'us-fee' + (f === field ? ' us-active' : ''));
+      box.append(mk('div', 'us-fee-l', label));
+      const v = mk('div', 'us-fee-v', window.US_fmtEur(p[f]) + (f === 'tuition_rs' && p.rs_cond ? '*' : ''));
+      if (p[f] !== null && p[f] !== undefined) mark(v, f, p.id);
+      box.append(v);
+      return box;
+    };
+    fees.append(fee('Per year · EU passport', 'tuition_eu'), fee('Per year · Serbian only', 'tuition_rs'));
+    feeWrap.append(fees);
+    if (p.rs_cond && field === 'tuition_rs') feeWrap.append(mark(mk('p', 'us-warn', '* ' + p.rs_cond), 'rs_cond', p.id));
+    feeWrap.append(mark(mk('p', 'us-small', p.tuition_note), 'tuition_note', p.id));
+    feeWrap.append(mark(mk('p', 'us-small', 'Application fee: ' + p.app_fee), 'app_fee', p.id));
+    sec(c1, 'Costs', feeWrap);
+
+    const dates = mk('div');
+    dates.append(mark(mk('p', null, p.deadline_label), 'deadline_label', p.id));
+    const kd = mk('ul');
+    String(p.key_dates || '').split(' · ').filter(Boolean).forEach((t) => kd.append(mk('li', null, t)));
+    dates.append(mark(kd, 'key_dates', p.id));
+    sec(c1, 'Dates · applied via ' + p.route, dates);
+
+    const req = mk('ul');
+    String(p.requirements || '').split('|').filter(Boolean).forEach((t) => req.append(mk('li', null, t)));
+    sec(c2, 'Requirements', mark(req, 'requirements', p.id));
+    sec(c2, 'Scholarships', mark(mk('p', null, p.scholarships), 'scholarships', p.id));
+    const fit = mk('div');
+    fit.append(mark(mk('p', 'us-fit', p.fit), 'fit', p.id));
+    sec(c2, 'Why it fits', fit);
+    const src = mk('div');
+    src.append(mark(mk('p', 'us-small', 'Data: ' + p.confidence), 'confidence', p.id));
+    if (photo) {
+      const cr = mk('p', 'us-small', (p.image_credit || 'Photo via Wikimedia Commons') + ' ');
+      const pg = window.US_safeUrl(p.image_page);
+      if (pg) { const a = mk('a', null, 'license ↗'); a.href = pg; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.addEventListener('click', (e) => e.stopPropagation()); cr.append(a); }
+      src.append(cr);
+    } else { src.append(mk('p', 'us-small', 'Cover: generated illustration, not a photo of the school.')); }
+    const u = window.US_safeUrl(p.url);
+    if (u) { const a = mk('a', null, 'Official page ↗'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.addEventListener('click', (e) => e.stopPropagation()); src.append(a); }
+    sec(c2, 'Source', src);
+    det.append(c1, c2);
+    win.append(det);
+
+    const toggle = () => { if (!win.classList.contains('is-open')) setOpen(win, true); };
+    win.addEventListener('click', toggle);
+    win.addEventListener('keydown', (e) => {
+      if (e.target !== win) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(win, !win.classList.contains('is-open')); }
+      if (e.key === 'Escape') setOpen(win, false);
+    });
+    if (window.US.open === p.id) { win.classList.add('is-open'); win.setAttribute('aria-expanded', 'true'); }
+    grid.append(win);
+  });
+});
+</script>
+
+<script>
+dash.draw('chart', (el) => {
+  const r = dash.data('programs');
+  el.replaceChildren();
+  if (r.status === 'loading') { el.classList.add('dash-skeleton'); return; }
+  el.classList.remove('dash-skeleton');
+  if (r.status === 'error') { const p = document.createElement('p'); p.className = 'us-err'; p.textContent = "Couldn't load the programme data."; el.append(p); return; }
+  if (r.status !== 'ok') { el.textContent = '—'; return; }
+  const field = window.US_field();
+  const rows = window.US_filter(r.data).slice().sort((a, b) => window.US_val(a, field) - window.US_val(b, field) || a.tier - b.tier);
+  if (!rows.length) { const p = document.createElement('p'); p.className = 'us-note'; p.textContent = 'No schools match these filters.'; el.append(p); return; }
+  const W = Math.max(280, el.clientWidth || 600);
+  const rowH = 36, top = 4;
+  const H = top + rows.length * rowH;
+  const max = d3.max(r.data, (p) => Math.max(Number(p.tuition_eu) || 0, Number(p.tuition_rs) || 0)) || 1;
+  const x = d3.scaleLinear().domain([0, max]).range([0, Math.max(60, W - 130)]);
+  const has = (d) => d[field] !== null && d[field] !== undefined;
+  const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('role', 'img').attr('aria-label', `Yearly tuition in euros, ${rows.length} schools, cheapest first, coloured by reputation tier`);
+  const g = svg.selectAll('g.row').data(rows).join('g').attr('class', 'row').attr('transform', (d, i) => `translate(0,${top + i * rowH})`);
+  g.append('text').attr('x', 0).attr('y', 12).style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg)').text((d) => d.short);
+  g.append('rect').attr('x', 0).attr('y', 17).attr('height', 12).attr('rx', 2)
+    .attr('width', (d) => has(d) ? Math.max(Number(d[field]) > 0 ? 2 : 0, x(Number(d[field]))) : 0)
+    .style('fill', (d) => window.US_tierColor(d.tier));
+  g.append('text').attr('x', (d) => (has(d) ? x(Number(d[field])) : 0) + 6).attr('y', 27)
+    .style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').style('font-variant-numeric', 'tabular-nums')
+    .text((d) => has(d) ? window.US_fmtEur(d[field]) + (field === 'tuition_rs' && d.rs_cond ? '*' : '') : 'fee not published');
+  g.append('rect').attr('width', W).attr('height', rowH).style('fill', 'transparent');
+  const tip = document.createElement('div'); tip.className = 'us-tip'; tip.hidden = true; el.append(tip);
+  const show = (ev, d) => {
+    tip.replaceChildren();
+    const t = document.createElement('div'); t.style.fontWeight = '500'; t.textContent = d.short;
+    const v = document.createElement('div'); v.textContent = `EU passport: ${window.US_fmtEur(d.tuition_eu)} · Serbian only: ${window.US_fmtEur(d.tuition_rs)} per year`;
+    const n = document.createElement('div'); n.className = 'us-tip-muted'; n.textContent = `${d.tier_label} · ${d.city}`;
+    tip.append(t, v, n);
+    tip.hidden = false;
+    const box = el.getBoundingClientRect();
+    const px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - box.left;
+    const py = (ev.touches ? ev.touches[0].clientY : ev.clientY) - box.top;
+    tip.style.left = Math.max(0, Math.min(px + 12, box.width - tip.offsetWidth)) + 'px';
+    tip.style.top = (py + 14) + 'px';
+  };
+  g.on('pointermove', show).on('pointerenter', show).on('pointerleave', () => { tip.hidden = true; });
+});
+
+dash.draw('deadline-rows', (tbody) => {
+  const r = dash.data('deadlines');
+  const dd = dash.data('deadline_days');
+  tbody.replaceChildren();
+  if (r.status === 'loading') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 4; td.className = 'dash-skeleton'; tr.append(td); tbody.append(tr); return; }
+  if (r.status !== 'ok') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 4; td.className = 'us-err'; td.textContent = r.status === 'error' ? "Couldn't load the deadlines." : '—'; tr.append(td); tbody.append(tr); return; }
+  const days = new Map((dd.status === 'ok' && dd.data ? dd.data : []).map((x) => [x.key, x.days_left]));
+  r.data.filter((d) => (days.get(d.key) ?? 0) >= 0).slice().sort((a, b) => a.date.localeCompare(b.date)).forEach((d) => {
+    const tr = document.createElement('tr');
+    tr.setAttribute('data-key', d.key);
+    const c1 = document.createElement('td'); c1.className = 'us-num'; c1.textContent = window.US_fmtDate(d.date);
+    const c2 = document.createElement('td'); c2.className = 'us-num';
+    const n = days.get(d.key);
+    c2.textContent = n === undefined ? '—' : String(n);
+    if (n !== undefined && n <= 60) c2.classList.add('us-soon');
+    const c3 = document.createElement('td'); c3.textContent = d.uni;
+    const c4 = document.createElement('td'); c4.textContent = d.event + (d.note ? ' — ' + d.note : '');
+    tr.append(c1, c2, c3, c4);
+    tbody.append(tr);
+  });
+});
+</script>
+
+</div>
+<p class="site-foot">Compiled on 20 November 2026 from official university pages. Check each school's official page before applying — fees and dates can change. Photos: Wikimedia Commons, credited on each card.</p>
+<script>window.__INLINE={"programs": [{"id": "corvinus-ib", "country": "Hungary", "city": "Budapest", "uni": "Corvinus University of Budapest", "program": "BSc International Business", "short": "Corvinus · International Business", "language": "English", "route": "International (DreamApply) or felvi.hu", "focus": "International business", "marketing": "Electives / specialisation", "tier": 2, "reputation": "Hungary's top business school; this is its most selective bachelor (477 points needed for a scholarship place via felvi in 2026).", "tuition_rs": 7000, "tuition_eu": 5000, "rs_cond": "", "tuition_note": "Self-funded: EEA HUF 1,980,000/yr (≈€5,000), non-EEA €7,000/yr, fixed for the whole degree. €500 non-refundable registration fee in the 2027 cycle. Via felvi.hu it can be free on a Corvinus Scholarship place (if eligible).", "app_fee": "€100 (international route); felvi route: free for first 3 choices", "deadline": "2027-01-20", "deadline_label": "Early bird 20 Jan 2027 · final 24 May (visa-bearing) / 12 Aug 2027 · felvi route ~15 Feb 2027", "key_dates": "Early-bird rounds until 20 Jan 2027 · felvi.hu general application ~15 Feb 2027 (expected) · Final international deadline 24 May / 12 Aug 2027", "requirements": "Secondary-school certificate (no minimum GPA)|English B2: IELTS 6.0 / TOEFL iBT 72 / Duolingo 100 / FCE|Maths qualification or free Corvinus online maths test (26 questions, 60 min)|felvi route: points from your grades/érettségi; scholarship cut-off was 477/500 in 2026", "scholarships": "Corvinus Scholarship (felvi route, tuition-free)", "fit": "The prestige pick in Hungary. Very hard to get a free place, but the self-funded route is open and cheap by Western standards.", "url": "https://www.uni-corvinus.hu/post/landing-page/application/application-information/", "confidence": "Official page", "region": "Central & Eastern Europe", "tier_label": "Strong international / national leader", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Corvinus_foepulet.jpg/1280px-Corvinus_foepulet.jpg", "image_credit": "Corvinus main building, Fővám tér — photo: Szilveszter Farkas, CC BY-SA 2.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Corvinus_foepulet.jpg", "image_caption": "Corvinus main building, Fővám tér"}, {"id": "corvinus-bm-en", "country": "Hungary", "city": "Budapest", "uni": "Corvinus University of Budapest", "program": "BSc Business and Management (English)", "short": "Corvinus · Business & Management (EN)", "language": "English", "route": "International (DreamApply) or felvi.hu", "focus": "General business", "marketing": "Specialisation (yrs 3)", "tier": 2, "reputation": "Corvinus flagship business degree in English; 453 points needed for a scholarship place via felvi in 2026.", "tuition_rs": 7000, "tuition_eu": 5000, "tuition_note": "Self-funded: EEA HUF 1,980,000/yr (≈€5,000), non-EEA €7,000/yr. Free on a Corvinus Scholarship place via felvi.hu if eligible.", "app_fee": "€100 (international route)", "deadline": "2027-01-20", "deadline_label": "Early bird 20 Jan 2027 · final 24 May / 12 Aug 2027 · felvi ~15 Feb 2027", "key_dates": "Early bird until 20 Jan 2027 · felvi.hu ~15 Feb 2027 (expected) · Final 24 May / 12 Aug 2027", "requirements": "Secondary-school certificate|English B2 (IELTS 6.0 / TOEFL iBT 72 / Duolingo 100)|Maths qualification or Corvinus online maths test|Marketing specialisation available in the later semesters", "scholarships": "Corvinus Scholarship (felvi route)", "fit": "This is effectively Corvinus' 'marketing' route at bachelor level: Corvinus has no standalone Marketing BSc (Marketing is a master's).", "url": "https://www.uni-corvinus.hu/main-page/hello-corvinus/fees-and-payments/tutition-fees/?lang=en", "rs_cond": "", "confidence": "Official page", "region": "Central & Eastern Europe", "tier_label": "Strong international / national leader", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Corvinus_foepulet.jpg/1280px-Corvinus_foepulet.jpg", "image_credit": "Corvinus main building, Fővám tér — photo: Szilveszter Farkas, CC BY-SA 2.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Corvinus_foepulet.jpg", "image_caption": "Corvinus main building, Fővám tér"}, {"id": "corvinus-gm-hu", "country": "Hungary", "city": "Budapest", "uni": "Corvinus University of Budapest", "program": "Gazdálkodási és menedzsment BA (Hungarian)", "short": "Corvinus · Gazdálkodási és menedzsment (HU)", "language": "Hungarian", "route": "felvi.hu", "focus": "General business", "marketing": "Specialisation (yrs 3)", "tier": 2, "reputation": "Same school, Hungarian track; ~77–80% of places carry the Corvinus Scholarship. Cut-off for a free place was 443 points in 2025.", "tuition_rs": 0, "tuition_eu": 0, "rs_cond": "With your Hungarian citizenship you can compete for a free place; you still need to reach the points cut-off, otherwise it's self-funded", "tuition_note": "€0 on a Corvinus Scholarship place. Self-funded fee is listed on felvi.hu.", "app_fee": "Free for first 3 choices on felvi.hu", "deadline": "2027-02-15", "deadline_label": "felvi.hu general admission ~15 Feb 2027 (expected; same date every year)", "key_dates": "E-felvételi application by ~15 Feb 2027 (needs Ügyfélkapu+/DÁP login) · Document uploads until early July · Cut-offs ~late July 2027", "requirements": "Points-based (max 500) from school grades and érettségi results; a foreign diploma is converted|Choose the 'A' (Corvinus Scholarship) financing form|Check felvi's rules for converting a Serbian diploma and any advanced-level érettségi requirement", "scholarships": "Corvinus Scholarship (tuition-free)", "fit": "Potentially the best value in the whole list if you qualify: top Hungarian school, free, marketing specialisation.", "url": "https://www.uni-corvinus.hu/", "confidence": "Official pages + news on cut-offs; check felvi for 2027", "region": "Central & Eastern Europe", "tier_label": "Strong international / national leader", "lang_group": "Hungarian", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Corvinus_foepulet.jpg/1280px-Corvinus_foepulet.jpg", "image_credit": "Corvinus main building, Fővám tér — photo: Szilveszter Farkas, CC BY-SA 2.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Corvinus_foepulet.jpg", "image_caption": "Corvinus main building, Fővám tér"}, {"id": "corvinus-bi", "country": "Hungary", "city": "Budapest", "uni": "Corvinus University of Budapest", "program": "BSc Business Informatics", "short": "Corvinus · Business Informatics", "language": "English", "route": "International (DreamApply) or felvi.hu", "focus": "Business + tech", "marketing": "No", "tier": 2, "reputation": "Business + IT degree at Hungary's top business school.", "tuition_rs": 7000, "tuition_eu": 5000, "tuition_note": "EEA HUF 1,980,000/yr (≈€5,000), non-EEA €7,000/yr. Hungarian-taught version (gazdaságinformatikus) on felvi, ~61–87% scholarship places.", "app_fee": "€100", "deadline": "2027-01-20", "deadline_label": "Early bird 20 Jan 2027 · final 24 May / 12 Aug 2027", "key_dates": "Early bird until 20 Jan 2027 · Final 24 May / 12 Aug 2027", "requirements": "Secondary-school certificate|English B2|Maths qualification or Corvinus maths test", "scholarships": "Corvinus Scholarship (felvi route)", "fit": "If you want to keep your IT edge while moving into business.", "url": "https://www.uni-corvinus.hu/post/landing-page/application/application-information/", "rs_cond": "", "confidence": "Official page", "region": "Central & Eastern Europe", "tier_label": "Strong international / national leader", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Corvinus_foepulet.jpg/1280px-Corvinus_foepulet.jpg", "image_credit": "Corvinus main building, Fővám tér — photo: Szilveszter Farkas, CC BY-SA 2.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Corvinus_foepulet.jpg", "image_caption": "Corvinus main building, Fővám tér"}, {"id": "bge-cm-en", "country": "Hungary", "city": "Budapest", "uni": "Budapest University of Economics and Business (BGE/BUEB)", "program": "BSc Commerce and Marketing (English)", "short": "BGE · Commerce & Marketing (EN)", "language": "English", "route": "International", "focus": "Marketing-focused", "marketing": "Core of the degree", "tier": 3, "reputation": "Hungary's largest business university and the country's most popular choice for commerce & marketing.", "tuition_rs": 6000, "tuition_eu": 3500, "tuition_note": "Per semester: EU HUF 690,000 (≈€1,750), non-EU €3,000. 10% off year 1 if you pay by 30 April.", "app_fee": "€150 (non-refundable)", "deadline": "2027-05-31", "deadline_label": "Non-EU 31 May 2027 · EU 15 June 2027 · early-bird payment 30 April", "key_dates": "Early-bird payment (10% off) 30 Apr 2027 · Non-EU final 31 May 2027 · EU final 15 Jun 2027 (based on the published annual pattern)", "requirements": "Secondary-school certificate|English assessed in an interview|7 semesters (210 ECTS)", "scholarships": "early-payment discount", "fit": "A pure marketing bachelor in English in Budapest at a low price. Less prestige than Corvinus, much easier to get into.", "url": "https://uni-bge.hu/en/commerce-and-marketing-bsc", "confidence": "Official page; dates follow BGE's annual pattern", "rs_cond": "", "region": "Central & Eastern Europe", "tier_label": "Good regional school", "lang_group": "English", "late": false, "late_reason": "", "image": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Iskola%C3%A9p%C3%BClet_%28527._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k%29.jpg", "image_credit": "BGE building, Budapest — photo: ara501, CC BY-SA 2.5 HU, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Iskola%C3%A9p%C3%BClet_(527._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k).jpg", "image_caption": "BGE building, Budapest"}, {"id": "bge-km-hu", "country": "Hungary", "city": "Budapest", "uni": "Budapest University of Economics and Business (BGE)", "program": "Kereskedelem és marketing BA (Hungarian)", "short": "BGE · Kereskedelem és marketing (HU)", "language": "Hungarian", "route": "felvi.hu", "focus": "Marketing-focused", "marketing": "Core of the degree", "tier": 3, "reputation": "The best-known Hungarian-language marketing bachelor; BGE draws the most commerce & marketing applicants in Hungary.", "tuition_rs": 0, "tuition_eu": 0, "rs_cond": "With your Hungarian citizenship you can compete for a free place; you still need to reach the points cut-off, otherwise it's self-funded", "tuition_note": "€0 on a state-scholarship place; self-funded fee listed on felvi.hu.", "app_fee": "Free for first 3 choices on felvi.hu", "deadline": "2027-02-15", "deadline_label": "felvi.hu general admission ~15 Feb 2027 (expected)", "key_dates": "felvi.hu application ~15 Feb 2027 · Cut-offs ~late July 2027", "requirements": "Points-based admission via felvi.hu|Hungarian-language programme|Foreign diploma converted to points", "scholarships": "Hungarian state scholarship", "fit": "Cheapest way to a real marketing degree if you're eligible for a state place.", "url": "https://uni-bge.hu/", "confidence": "Programme confirmed via felvi statistics; check 2027 listing", "region": "Central & Eastern Europe", "tier_label": "Good regional school", "lang_group": "Hungarian", "late": false, "late_reason": "", "image": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Iskola%C3%A9p%C3%BClet_%28527._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k%29.jpg", "image_credit": "BGE building, Budapest — photo: ara501, CC BY-SA 2.5 HU, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Iskola%C3%A9p%C3%BClet_(527._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k).jpg", "image_caption": "BGE building, Budapest"}, {"id": "pecs-bam", "country": "Hungary", "city": "Pécs", "uni": "University of Pécs (PTE KTK)", "program": "BSc Business Administration and Management", "short": "Pécs · Business Administration", "language": "English", "route": "International", "focus": "General business", "marketing": "Specialisation", "tier": 3, "reputation": "EFMD-accredited programme; English business degree running since 1996; double degrees with KEDGE and ESDES (France).", "tuition_rs": 5500, "tuition_eu": 2300, "tuition_note": "Non-EU €2,750/semester; EU €1,150/semester (latest faculty brochure — confirm for 2027).", "app_fee": "€150", "deadline": "2027-05-31", "deadline_label": "31 May 2027 (per latest brochure)", "key_dates": "Application deadline 31 May 2027 (brochure) · Start September", "requirements": "Secondary-school certificate|English proficiency|Application form + documents", "scholarships": "PTE merit scholarships for self-funded freshmen", "fit": "Cheap, accredited, with a route to a French double degree.", "url": "https://ktk.pte.hu/en/education/bachelor-programmes/bsc-business-administration-and-management", "confidence": "Faculty brochure 2025 — verify fees for 2027", "rs_cond": "", "region": "Central & Eastern Europe", "tier_label": "Good regional school", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/R%C3%A1k%C3%B3czistrasse_80%2C_NW%2C_2022_P%C3%A9cs.jpg/1280px-R%C3%A1k%C3%B3czistrasse_80%2C_NW%2C_2022_P%C3%A9cs.jpg", "image_credit": "Faculty of Business and Economics, Rákóczi út 80 — photo: Globetrotter19, CC BY-SA 3.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:R%C3%A1k%C3%B3czistrasse_80,_NW,_2022_P%C3%A9cs.jpg", "image_caption": "Faculty of Business and Economics, Rákóczi út 80"}, {"id": "debrecen-cm", "country": "Hungary", "city": "Debrecen", "uni": "University of Debrecen", "program": "BSc Commerce and Marketing", "short": "Debrecen · Commerce & Marketing", "language": "English", "route": "International", "focus": "Marketing-focused", "marketing": "Core of the degree", "tier": 3, "reputation": "Large research university; solid regional reputation, big international student body.", "tuition_rs": 6000, "tuition_eu": 6000, "tuition_note": "USD 7,000/yr (≈€6,000) for all international students. Plus USD 150 application + USD 350 entrance-procedure fee.", "app_fee": "USD 150 + USD 350 entrance procedure", "deadline": "2027-05-15", "deadline_label": "15 May 2027 (university admissions page; programme page says 15 June — apply by May)", "key_dates": "Application deadline 15 May 2027 · Online written + oral entrance exam (maths, English)", "requirements": "Secondary-school certificate|English B2|Entrance exam in maths and English (written + oral, online possible)", "scholarships": "UD merit scholarships", "fit": "Marketing-specific degree in English; more expensive than Pécs/SZTE for similar standing.", "url": "https://edu.unideb.hu/page.php?id=227", "rs_cond": "", "confidence": "Official page", "region": "Central & Eastern Europe", "tier_label": "Good regional school", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/DebrecenDSCN3583.JPG/1280px-DebrecenDSCN3583.JPG", "image_credit": "University of Debrecen main building — photo: Yoav Dothan, Public domain, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:DebrecenDSCN3583.JPG", "image_caption": "University of Debrecen main building"}, {"id": "szte-bam", "country": "Hungary", "city": "Szeged", "uni": "University of Szeged (SZTE)", "program": "BSc Business Administration and Management", "short": "SZTE · Business Administration", "language": "English", "route": "International (also Hungarian via felvi)", "focus": "General business", "marketing": "Specialisation", "tier": 3, "reputation": "EFMD-accredited programme; ~1 hour from the Serbian border.", "tuition_rs": 5400, "tuition_eu": 5400, "tuition_note": "€2,700/semester (latest SZTE fee list). Hungarian-taught version on felvi can be free on a state place.", "app_fee": "€79 application + €200 entrance exam", "deadline": "2027-05-31", "deadline_label": "Apply 1 Jan – 31 May 2027 (DreamApply) · online exams until 30 Jun", "key_dates": "Applications 1 Jan – 31 May 2027 · Online maths + English tests and interview until 30 Jun 2027", "requirements": "Secondary-school certificate with maths|Entrance exam: maths (60 min) + English (60 min) + online interview", "scholarships": "Free place via felvi.hu (you're eligible as a Hungarian citizen); faculty 50% tuition waivers (past rounds)", "fit": "Close to home, accredited, affordable.", "url": "https://eco.u-szeged.hu/english/training-programmes/programmes-for-international-students/business-administration-and-management-bsc", "rs_cond": "", "confidence": "Official page", "region": "Central & Eastern Europe", "tier_label": "Good regional school", "lang_group": "English", "late": false, "late_reason": "", "image": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Szegedi_Tudom%C3%A1nyegyetem.jpg", "image_credit": "University of Szeged — photo: szeged university, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Szegedi_Tudom%C3%A1nyegyetem.jpg", "image_caption": "University of Szeged"}, {"id": "szte-km-hu", "country": "Hungary", "city": "Szeged", "uni": "University of Szeged (SZTE)", "program": "Kereskedelem és marketing BA (Hungarian)", "short": "SZTE · Kereskedelem és marketing (HU)", "language": "Hungarian", "route": "felvi.hu", "focus": "Marketing-focused", "marketing": "Core of the degree", "tier": 3, "reputation": "Strong regional university; Hungarian-language commerce & marketing degree.", "tuition_rs": 0, "tuition_eu": 0, "rs_cond": "With your Hungarian citizenship you can compete for a free place; you still need to reach the points cut-off, otherwise it's self-funded", "tuition_note": "€0 on a state-scholarship place; self-funded fee on felvi.hu.", "app_fee": "Free for first 3 choices on felvi.hu", "deadline": "2027-02-15", "deadline_label": "felvi.hu general admission ~15 Feb 2027 (expected)", "key_dates": "felvi.hu application ~15 Feb 2027 · Cut-offs ~late July 2027", "requirements": "Points-based admission via felvi.hu|Hungarian-language programme", "scholarships": "Hungarian state scholarship", "fit": "Marketing degree, free if eligible, an hour from Subotica.", "url": "https://eco.u-szeged.hu/english/training-programmes/programmes-for-hungarian-students", "confidence": "Programme listed by SZTE; check 2027 felvi listing", "region": "Central & Eastern Europe", "tier_label": "Good regional school", "lang_group": "Hungarian", "late": false, "late_reason": "", "image": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Szegedi_Tudom%C3%A1nyegyetem.jpg", "image_credit": "University of Szeged — photo: szeged university, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Szegedi_Tudom%C3%A1nyegyetem.jpg", "image_caption": "University of Szeged"}, {"id": "szte-cs", "country": "Hungary", "city": "Szeged", "uni": "University of Szeged (SZTE)", "program": "BSc Computer Science", "short": "SZTE · Computer Science", "language": "English", "route": "International", "focus": "Computer science", "marketing": "No", "tier": 3, "reputation": "Well-regarded CS faculty in Hungary.", "tuition_rs": 6400, "tuition_eu": 6400, "tuition_note": "€3,200/semester; first two semesters paid in advance.", "app_fee": "€79 application + €100 entrance exam", "deadline": "2027-05-15", "deadline_label": "Expected 1 Jan – 15 May 2027 (based on 2026 window)", "key_dates": "Application window expected 1 Jan – 15 May 2027 · Online interview", "requirements": "Secondary-school certificate|English B2 (IELTS 5.5 / FCE B)|Motivation letter|Online interview incl. your own projects", "scholarships": "None beyond low fees", "fit": "Kept because you listed it, but it's not a business degree.", "url": "https://sci.u-szeged.hu/english/undergraduate-programs/computer-science-bsc", "confidence": "Official page; 2027 dates expected", "rs_cond": "", "region": "Central & Eastern Europe", "tier_label": "Good regional school", "lang_group": "English", "late": false, "late_reason": "", "image": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Szegedi_Tudom%C3%A1nyegyetem.jpg", "image_credit": "University of Szeged — photo: szeged university, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Szegedi_Tudom%C3%A1nyegyetem.jpg", "image_caption": "University of Szeged"}, {"id": "lj-seb", "country": "Slovenia", "city": "Ljubljana", "uni": "University of Ljubljana, School of Economics and Business (SEB LU)", "program": "University Degree Programme in Business and Economics (English)", "short": "Ljubljana SEB · Business & Economics", "language": "English", "route": "eVŠ portal (Slovenian national)", "focus": "General business", "marketing": "Major/electives", "tier": 2, "reputation": "Triple-crown accredited (AACSB, EQUIS, AMBA); the region's best-known business school.", "tuition_rs": 0, "tuition_eu": 0, "tuition_note": "Serbian citizens pay no tuition at Slovenian public universities (bilateral agreement, same as EU). Other non-EU citizens pay about €3,400/yr. Small study contribution (~€60) each year.", "app_fee": "None for the national application", "deadline": "2027-03-18", "deadline_label": "First application period expected 18 Feb – 18 Mar 2027 (2026 dates)", "key_dates": "First period expected 18 Feb – 18 Mar 2027 · Recognition of your Serbian diploma runs with the application · Western Balkans applicants submit only one application to UL", "requirements": "Completed 4-year secondary school (recognition of foreign education)|English B2 (e.g. TOEFL iBT 72–93)|If oversubscribed: ranked on final exams + grades in the last two years|English track capped at 120 places", "scholarships": "Tuition-free for Serbian citizens", "fit": "Arguably the best deal on this list: triple-crown business school, taught in English, €0 tuition on a Serbian passport.", "url": "https://www.ef.uni-lj.si/en/study/bachelors-programmes/prijava-in-vpis", "confidence": "Official pages; 2027 dates expected", "rs_cond": "", "region": "Central & Eastern Europe", "tier_label": "Strong international / national leader", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/University_of_Ljubljana_Palace.jpg/1280px-University_of_Ljubljana_Palace.jpg", "image_credit": "University of Ljubljana main building (not the SEB building) — photo: Petar Milošević, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:University_of_Ljubljana_Palace.jpg", "image_caption": "University of Ljubljana main building (not the SEB building)"}, {"id": "mb-feb", "country": "Slovenia", "city": "Maribor", "uni": "University of Maribor, Faculty of Economics and Business", "program": "Economic and Business Sciences — English-taught specialisation", "short": "Maribor FEB · Economic & Business Studies", "language": "English", "route": "eVŠ portal (Slovenian national)", "focus": "General business", "marketing": "Courses incl. marketing", "tier": 3, "reputation": "AACSB-accredited faculty; second-largest Slovenian university.", "tuition_rs": 0, "tuition_eu": 0, "tuition_note": "Serbian citizens pay no tuition at Slovenian public universities (bilateral agreement, same as EU). Check UM's price list for the English-programme fee for other non-EU citizens.", "app_fee": "None for the national application", "deadline": "2027-03-18", "deadline_label": "First application period expected 18 Feb – 18 Mar 2027", "key_dates": "Same Slovenian national calendar as Ljubljana (expected 18 Feb – 18 Mar 2027)", "requirements": "Completed 4-year secondary school (recognition procedure)|English proficiency|Ranking on grades if oversubscribed", "scholarships": "Tuition-free for Serbian citizens", "fit": "Cheaper city than Ljubljana, AACSB faculty, €0 tuition.", "url": "https://www.epf.um.si/en/study-programmes/study-in-english/1st-cycle-bachelors-degree-study-programme/", "confidence": "Official pages; check English-programme fee rules", "rs_cond": "", "region": "Central & Eastern Europe", "tier_label": "Good regional school", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Univerza_Maribor.jpg/1280px-Univerza_Maribor.jpg", "image_credit": "University of Maribor — photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Univerza_Maribor.jpg", "image_caption": "University of Maribor"}, {"id": "zg-bdib", "country": "Croatia", "city": "Zagreb", "uni": "University of Zagreb, Faculty of Economics and Business", "program": "Bachelor Degree in Business (BDiB, English)", "short": "Zagreb FEB · BDiB", "language": "English", "route": "postani-student.hr", "focus": "General business", "marketing": "Electives (strong marketing dept.)", "tier": 2, "reputation": "Triple-crown faculty (AACSB, EQUIS, AMBA) with EFMD EPAS accreditation for the BDiB programme itself.", "tuition_rs": 5000, "tuition_eu": 5000, "tuition_note": "€5,000/yr for everyone + €66.36 enrolment fee. 4 years. (Croatian-taught programmes are also an option — the language is close to Serbian.)", "app_fee": "Enrolment fee €66.36", "deadline": null, "deadline_label": "Apply via postani-student.hr — summer round, usually by early July (check 2027 dates)", "key_dates": "Application on postani-student.hr · enrolment and fee payment before October start", "requirements": "Secondary-school certificate (recognition)|English proficiency|Ranking per national rules", "scholarships": "Limited", "fit": "Top-accredited school one border away; 4-year degree.", "url": "https://www.efzg.unizg.hr/bdib", "confidence": "Official page; 2027 dates not yet published", "rs_cond": "", "region": "Central & Eastern Europe", "tier_label": "Strong international / national leader", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Faculty_of_Economics_and_Business_in_Zagreb%2C_eastern_face%2C_2025.jpg/1280px-Faculty_of_Economics_and_Business_in_Zagreb%2C_eastern_face%2C_2025.jpg", "image_credit": "Faculty of Economics and Business, Zagreb — photo: Hijerovit, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Faculty_of_Economics_and_Business_in_Zagreb,_eastern_face,_2025.jpg", "image_caption": "Faculty of Economics and Business, Zagreb"}, {"id": "vse-bba", "country": "Czechia", "city": "Prague", "uni": "Prague University of Economics and Business (VŠE)", "program": "Bachelor of Business Administration (BBA)", "short": "VŠE Prague · BBA", "language": "English", "route": "International", "focus": "General business", "marketing": "Electives", "tier": 2, "reputation": "Czechia's leading business university, AACSB-accredited; strong CEE reputation.", "tuition_rs": 5000, "tuition_eu": 5000, "tuition_note": "€5,000/yr for English programmes.", "app_fee": "€100", "deadline": "2027-06-10", "deadline_label": "Applications 1 Nov 2026 – 10 Jun 2027 (interview-based)", "key_dates": "Applications open 1 Nov 2026 · Deadline 10 Jun 2027 · Other VŠE English bachelors close 28 Feb / 30 Apr", "requirements": "Secondary-school certificate (recognition)|English proficiency|Admission interview", "scholarships": "Merit scholarships", "fit": "Good-value Central European option; International Business (IBB) at the same school is the alternative.", "url": "https://www.studyin.cz/plan-your-studies/universities/prague-university-of-economics-and-business/bachelor-of-business-administration", "rs_cond": "", "confidence": "Official page", "region": "Central & Eastern Europe", "tier_label": "Strong international / national leader", "lang_group": "English", "late": false, "late_reason": "", "image": "https://upload.wikimedia.org/wikipedia/commons/4/42/Rajsk%C3%A1_Building_-_University_of_Economics%2C_Prague.jpg", "image_credit": "VŠE Rajská building — photo: VŠE Prague, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Rajsk%C3%A1_Building_-_University_of_Economics,_Prague.jpg", "image_caption": "VŠE Rajská building"}, {"id": "sgh-gbfg", "country": "Poland", "city": "Warsaw", "uni": "SGH Warsaw School of Economics", "program": "Global Business, Finance and Governance", "short": "SGH Warsaw · Global Business", "language": "English", "route": "International (ISR)", "focus": "International business", "marketing": "Specialisation options", "tier": 2, "reputation": "Poland's oldest and most prestigious business school; triple crown (AACSB, AMBA, EQUIS).", "tuition_rs": 5000, "tuition_eu": 5000, "tuition_note": "€2,500 per semester for English programmes.", "app_fee": "Registration fee (check ISR)", "deadline": "2027-07-23", "deadline_label": "Expected registration 23 Jun – 23 Jul 2027 (2026 dates)", "key_dates": "Registration in ISR expected late June – 23 Jul 2027 · Entrance exam for international applicants (economics, logic, maths)", "requirements": "Secondary-school certificate (recognition may be needed)|English B2 certificate or online interview|Entrance exam: basic economics, logical reasoning, simple maths", "scholarships": "Limited", "fit": "Prestigious and cheap; ~80–90 places in this English programme.", "url": "https://www.sgh.waw.pl/en/admissions-step-step-undergraduate-studies-international-applicants", "confidence": "Official pages; 2027 dates expected", "rs_cond": "", "region": "Central & Eastern Europe", "tier_label": "Strong international / national leader", "lang_group": "English", "late": false, "late_reason": "", "image": "https://upload.wikimedia.org/wikipedia/commons/2/28/SGH_Warsaw_School_of_Economics_03.png", "image_credit": "SGH Warsaw — photo: SGH Warsaw School of Economics, Public domain, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:SGH_Warsaw_School_of_Economics_03.png", "image_caption": "SGH Warsaw"}, {"id": "kozminski-bim", "country": "Poland", "city": "Warsaw", "uni": "Kozminski University", "program": "Bachelor in Management (Marketing major)", "short": "Kozminski · Management (Marketing major)", "language": "English", "route": "International", "focus": "Marketing-focused", "marketing": "Marketing major", "tier": 2, "reputation": "Triple-crown private school; only Polish school in the FT Masters in Management top 100.", "tuition_rs": 9000, "tuition_eu": 9000, "tuition_note": "PLN 19,400 per semester (≈€4,500), rising in later years. Admission fee 85 PLN.", "app_fee": "85 PLN (~€20)", "deadline": "2027-05-30", "deadline_label": "Intakes: 30 May · 13 Jul · 10 Aug · 30 Sep 2027 (apply by 15 Jul for scholarships)", "key_dates": "Intake deadlines 30 May / 13 Jul / 10 Aug / 30 Sep 2027 (pattern) · Scholarship applications by 15 Jul", "requirements": "Secondary-school certificate|English: IELTS 6.0 / TOEFL iBT 87|Online application + documents", "scholarships": "Best Students scholarship; 100% for olympiad winners", "fit": "One of the few bachelors with an explicit marketing major at a triple-crown school.", "url": "https://www.kozminski.edu.pl/en/programs/undergraduate-programs-bachelor/bachelor-management", "confidence": "Official + portals; confirm 2027 fees", "rs_cond": "", "region": "Central & Eastern Europe", "tier_label": "Strong international / national leader", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Kozminski_University_campus_-_building_D.jpg/1280px-Kozminski_University_campus_-_building_D.jpg", "image_credit": "Kozminski campus, building D — photo: Biuro Marketingu ALK, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Kozminski_University_campus_-_building_D.jpg", "image_caption": "Kozminski campus, building D"}, {"id": "wu-bbe", "country": "Austria", "city": "Vienna", "uni": "WU Vienna University of Economics and Business", "program": "BSc Business and Economics (BBE)", "short": "WU Vienna · Business & Economics", "language": "English", "route": "International", "focus": "General business", "marketing": "Specialisations incl. marketing", "tier": 1, "reputation": "Triple-crown accredited; one of Europe's largest and best-known business universities.", "tuition_rs": 1453, "tuition_eu": 0, "tuition_note": "EU: no tuition within standard duration (+ €26.20/semester ÖH fee). Non-EU: €726.72/semester.", "app_fee": "€50 (returned as a voucher if admitted)", "deadline": "2027-05-24", "deadline_label": "Register 1 Mar – 24 May 2027 · Self-Assessment by 2 Jun · Exam 7 Jul", "key_dates": "Registration 1 Mar – 24 May 2027 · Online Self-Assessment by 2 Jun · Entrance exam 7 Jul 2027 in Vienna", "requirements": "Online registration + €50|Online Self-Assessment|Entrance exam: English, basic economics/business, maths|240 places", "scholarships": "Low fees", "fit": "Elite reputation at a near-zero price. The entrance exam is the hurdle.", "url": "https://www.wu.ac.at/en/programs/bachelors-programs/business-and-economics/overview/selection-procedure-bbe-1", "rs_cond": "", "confidence": "Official page", "region": "Central & Eastern Europe", "tier_label": "Top European brand", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/WU_Wien%2C_Library_and_Learning_Center_Vienna_19-20_IMG_2131.jpg/1280px-WU_Wien%2C_Library_and_Learning_Center_Vienna_19-20_IMG_2131.jpg", "image_credit": "WU Library and Learning Center — photo: Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:WU_Wien,_Library_and_Learning_Center_Vienna_19-20_IMG_2131.jpg", "image_caption": "WU Library and Learning Center"}, {"id": "bg-ekof", "country": "Serbia", "city": "Belgrade", "uni": "University of Belgrade, Faculty of Economics (EKOF)", "program": "Ekonomija, poslovno upravljanje i statistika — Marketing module", "short": "EKOF Belgrade · Business (Marketing module)", "language": "Serbian", "route": "University of Belgrade (domestic)", "focus": "General business", "marketing": "Marketing module", "tier": 3, "reputation": "Serbia's leading economics faculty; record applicant numbers in 2026.", "tuition_rs": 850, "tuition_eu": 850, "tuition_note": "Budget (state-funded) places are free; self-funded roughly RSD 85,000–112,000/yr (≈€750–950, older figure — check).", "app_fee": "Entrance-exam fee (RSD)", "deadline": "2027-06-23", "deadline_label": "Expected ~21–23 Jun 2027 application, exams ~24–30 Jun (2026 pattern)", "key_dates": "Application ~21–23 Jun 2027 · Entrance exams ~24–30 Jun · Final lists early July (2026 pattern)", "requirements": "Serbian secondary-school diploma|Entrance exam|Ranking: grades + exam (budget usually needs ~79–90 of 100 points)", "scholarships": "Budget places (free)", "fit": "The domestic benchmark — free if you rank high enough.", "url": "https://www.ekof.bg.ac.rs/", "confidence": "News + 2026 calendar; check 2027 konkurs", "rs_cond": "", "region": "Serbia (home)", "tier_label": "Good regional school", "lang_group": "Serbian", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Ekonomski_fakultet_Univerziteta_u_Beogradu_01.jpg/1280px-Ekonomski_fakultet_Univerziteta_u_Beogradu_01.jpg", "image_credit": "Faculty of Economics, Belgrade — photo: Nikolina Šepić, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Ekonomski_fakultet_Univerziteta_u_Beogradu_01.jpg", "image_caption": "Faculty of Economics, Belgrade"}, {"id": "bg-fon", "country": "Serbia", "city": "Belgrade", "uni": "University of Belgrade, Faculty of Organizational Sciences (FON)", "program": "Menadžment i organizacija", "short": "FON Belgrade · Management & Organisation", "language": "Serbian", "route": "University of Belgrade (domestic)", "focus": "Business + tech", "marketing": "Marketing, internet marketing, PR courses", "tier": 3, "reputation": "Serbia's most applied-to faculty; strong in management + IT.", "tuition_rs": 1180, "tuition_eu": 1180, "tuition_note": "Budget places free; self-funded about RSD 138,000/yr (≈€1,180, older figure — check).", "app_fee": "Entrance-exam fee (~RSD 8,000)", "deadline": "2027-06-23", "deadline_label": "Expected ~21–23 Jun 2027 application, maths exam late June", "key_dates": "Application ~21–23 Jun 2027 · Maths entrance exam late June (Belgrade Fair) · Lists early July", "requirements": "Serbian secondary-school diploma|Entrance exam in maths|Ranking: grades + exam (~75–90 points)", "scholarships": "Budget places (free)", "fit": "Best Serbian fit for an IT person moving into business/marketing.", "url": "https://oas.fon.bg.ac.rs/upis/", "confidence": "News + 2026 calendar; check 2027 konkurs", "rs_cond": "", "region": "Serbia (home)", "tier_label": "Good regional school", "lang_group": "Serbian", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Fakultet_organizacionih_nauka%2C_Beograd_2.jpg/1280px-Fakultet_organizacionih_nauka%2C_Beograd_2.jpg", "image_credit": "FON, Belgrade — photo: Miljan Simonović, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Fakultet_organizacionih_nauka,_Beograd_2.jpg", "image_caption": "FON, Belgrade"}, {"id": "ns-subotica", "country": "Serbia", "city": "Subotica", "uni": "University of Novi Sad, Faculty of Economics in Subotica", "program": "Poslovna ekonomija / Poslovna informatika", "short": "Ekonomski fakultet Subotica", "language": "Serbian (some Hungarian-language teaching)", "route": "University of Novi Sad (domestic)", "focus": "General business", "marketing": "Marketing courses; Digital Marketing master", "tier": 4, "reputation": "Solid regional faculty with a business-informatics tradition; bilingual environment.", "tuition_rs": 920, "tuition_eu": 920, "tuition_note": "Budget places free; self-funded RSD 108,000/yr (≈€920) for Serbian-language programmes.", "app_fee": "Entrance-exam fee (RSD)", "deadline": "2027-06-23", "deadline_label": "Expected late June 2027 (first round)", "key_dates": "First round late June 2027 · Second round late August/September", "requirements": "Serbian secondary-school diploma|Entrance exam in two subjects", "scholarships": "Budget places (free)", "fit": "Low-cost local fallback; business informatics fits your background.", "url": "https://www.ef.uns.ac.rs/", "confidence": "2025 konkurs; check 2027", "rs_cond": "", "region": "Serbia (home)", "tier_label": "Local option", "lang_group": "Serbian", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Ekonomski_fakultet_u_Subotici.jpg/1280px-Ekonomski_fakultet_u_Subotici.jpg", "image_credit": "Faculty of Economics, Subotica — photo: spaceman117, CC BY 3.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Ekonomski_fakultet_u_Subotici.jpg", "image_caption": "Faculty of Economics, Subotica"}, {"id": "hsg", "country": "Switzerland", "city": "St. Gallen", "uni": "University of St. Gallen (HSG)", "program": "Bachelor (Assessment Year, English track) → BA in Business Administration", "short": "HSG St. Gallen · Business Administration", "language": "English (Assessment Year), later English/German", "route": "International", "focus": "General business", "marketing": "Marketing courses in the major", "tier": 1, "reputation": "Among Europe's very top business schools (its Master in Management is #1 in the FT ranking).", "tuition_rs": 7100, "tuition_eu": 7100, "tuition_note": "Foreign students: CHF 3,343.50/semester from autumn 2026 (≈€7,100/yr). Application fee CHF 268.", "app_fee": "CHF 268", "deadline": "2027-04-30", "deadline_label": "Main application ~30 Apr 2027; online aptitude test + video interview (Feb or June)", "key_dates": "Early aptitude test ~Feb 2027 · Main test ~early June 2027 · Application ~30 Apr 2027 (check exact dates)", "requirements": "Recognised secondary certificate (check swissuniversities list for Serbia)|Online aptitude test (logic, not knowledge) + video interview|Small, legally capped quota for foreign students|English track only offers Economics/International Affairs specialisations in year 1", "scholarships": "Excellence scholarships; need-based aid", "fit": "Top reputation at a public-university price. Extremely selective for foreigners.", "url": "https://www.unisg.ch/en/studium/zulassung/zulassung-bachelor-studium/hsg-selection-procedure/", "confidence": "Official pages; 2027 test dates not yet published", "rs_cond": "", "region": "Western & Southern Europe", "tier_label": "Top European brand", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/HSG-SQUARE-2000x1125.jpg/1280px-HSG-SQUARE-2000x1125.jpg", "image_credit": "HSG Square, St. Gallen — photo: HSGStGallen, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:HSG-SQUARE-2000x1125.jpg", "image_caption": "HSG Square, St. Gallen"}, {"id": "bocconi-mgmt", "country": "Italy", "city": "Milan", "uni": "Bocconi University", "program": "BSc Management (English classes)", "short": "Bocconi · Management", "language": "English", "route": "International", "focus": "General business", "marketing": "Marketing courses/major", "tier": 1, "reputation": "Italy's top business university and a top-10 European name.", "tuition_rs": 17700, "tuition_eu": 17700, "tuition_note": "€17,700/yr for 2027-28 first-years; partial waivers 20–80% via Bocconi4Access.", "app_fee": "€100", "deadline": "2027-01-26", "deadline_label": "Winter Session: 25 Nov 2026 – 26 Jan 2027 (results mid-March)", "key_dates": "Winter Session 25 Nov 2026 – 26 Jan 2027 · Bocconi online test by 21 Jan 2027 · Results mid-March", "requirements": "Bocconi online test, SAT or ACT (55%)|Grades of the third-last and second-last school years (45%)|English certificate at enrolment|690 places (English classes)", "scholarships": "Bocconi4Access; merit awards", "fit": "Top brand for a business career; the January deadline is close.", "url": "https://www.unibocconi.it/en/admissions", "rs_cond": "", "confidence": "Official page", "region": "Western & Southern Europe", "tier_label": "Top European brand", "lang_group": "English", "late": true, "late_reason": "Early Session closed 29 Sep 2026 and results came out 11 Nov — you'd only be in the Winter round.", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Bocconi_Grafton_Building_Milan.jpg/1280px-Bocconi_Grafton_Building_Milan.jpg", "image_credit": "Bocconi, Grafton Building — photo: Paolo Gamba, CC BY 2.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Bocconi_Grafton_Building_Milan.jpg", "image_caption": "Bocconi, Grafton Building"}, {"id": "bocconi-mcs", "country": "Italy", "city": "Milan", "uni": "Bocconi University", "program": "BSc Management and Computer Science (formerly BEMACS)", "short": "Bocconi · Management & Computer Science", "language": "English", "route": "International", "focus": "Business + tech", "marketing": "Electives", "tier": 1, "reputation": "Same school; 230 places.", "tuition_rs": 17700, "tuition_eu": 17700, "tuition_note": "€17,700/yr for 2027-28.", "app_fee": "€100", "deadline": "2027-01-26", "deadline_label": "Winter Session closes 26 Jan 2027", "key_dates": "Winter Session 25 Nov 2026 – 26 Jan 2027 · Results mid-March", "requirements": "Bocconi online test / SAT / ACT|Grades of the third-last and second-last years|English certificate at enrolment", "scholarships": "Bocconi4Access", "fit": "Only if you still want tech in the mix.", "url": "https://www.unibocconi.it/en/programs/bachelor-science/2027-2028-bachelor-science-programs", "rs_cond": "", "confidence": "Official page", "region": "Western & Southern Europe", "tier_label": "Top European brand", "lang_group": "English", "late": true, "late_reason": "Early Session closed 29 Sep 2026 and results came out 11 Nov — you'd only be in the Winter round.", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Bocconi_Grafton_Building_Milan.jpg/1280px-Bocconi_Grafton_Building_Milan.jpg", "image_credit": "Bocconi, Grafton Building — photo: Paolo Gamba, CC BY 2.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Bocconi_Grafton_Building_Milan.jpg", "image_caption": "Bocconi, Grafton Building"}, {"id": "luiss-ba", "country": "Italy", "city": "Rome", "uni": "LUISS Guido Carli", "program": "BSc Business Administration (Marketing track in year 3)", "short": "LUISS · Business Administration", "language": "English", "route": "International", "focus": "General business", "marketing": "Marketing track (yr 3)", "tier": 2, "reputation": "Italy's #2 business-focused university after Bocconi.", "tuition_rs": 15000, "tuition_eu": 15000, "tuition_note": "€15,000/yr for 2027-28 first-years + regional tax; scholarships and fee waivers available.", "app_fee": "Check LUISS portal", "deadline": "2027-03-24", "deadline_label": "Certification route until 24 Mar 2027; extra LUISS Test session until 10 May 2027", "key_dates": "Certification-based admission (SAT/ACT) Oct 2026 – 24 Mar 2027 · Additional LUISS Test application by 10 May 2027", "requirements": "LUISS Test or international certification (SAT/ACT)|School reports from the last 2 years|English proficiency", "scholarships": "LUISS scholarships and tuition waivers", "fit": "Explicit marketing track; cheaper than Bocconi.", "url": "https://www.luiss.it/en/courses-and-masters-programmes/undergraduate-school/business-administration", "confidence": "Official pages; non-EU calendar may differ", "rs_cond": "", "region": "Western & Southern Europe", "tier_label": "Strong international / national leader", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/LUISS_sede_centrale_Via_Pola.jpeg/1280px-LUISS_sede_centrale_Via_Pola.jpeg", "image_credit": "LUISS, Via Pola — photo: Carlo Dani, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:LUISS_sede_centrale_Via_Pola.jpeg", "image_caption": "LUISS, Via Pola"}, {"id": "unibo-clabe", "country": "Italy", "city": "Bologna", "uni": "University of Bologna", "program": "Business and Economics (CLABE, English)", "short": "Bologna · Business & Economics", "language": "English", "route": "International", "focus": "General business", "marketing": "Courses", "tier": 2, "reputation": "Europe's oldest university; strong public business programme.", "tuition_rs": null, "tuition_eu": null, "tuition_note": "Income-based fees at a public university (can be very low); limited places for non-EU applicants. Check the 2027 call for your category.", "app_fee": "Check call", "deadline": null, "deadline_label": "Spring 2027: English TOLC-E or SAT intakes (check the 2027/28 call)", "key_dates": "TOLC-E and SAT intakes in spring/summer 2027 (2026 call pattern)", "requirements": "English TOLC-E or SAT|English B2|Limited non-EU-resident places", "scholarships": "ER.GO regional grants (income-based)", "fit": "Very cheap if the income-based fee works out for you.", "url": "https://corsi.unibo.it/1cycle/CLaBE", "confidence": "Fees and dates need checking", "rs_cond": "", "region": "Western & Southern Europe", "tier_label": "Strong international / national leader", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Archiginnasio_ora_blu_Bologna.jpg/1280px-Archiginnasio_ora_blu_Bologna.jpg", "image_credit": "Archiginnasio, University of Bologna (historic seat) — photo: Wwikiwalter, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Archiginnasio_ora_blu_Bologna.jpg", "image_caption": "Archiginnasio, University of Bologna (historic seat)"}, {"id": "esade-bba", "country": "Spain", "city": "Barcelona", "uni": "Esade (Ramon Llull University)", "program": "Bachelor of Business Administration (BBA)", "short": "Esade · BBA", "language": "English", "route": "International", "focus": "General business", "marketing": "Specialisation in marketing", "tier": 1, "reputation": "Triple-crown; regularly rated the best BBA in Spain.", "tuition_rs": 20500, "tuition_eu": 20500, "tuition_note": "€20,500 (2026-27); 2027-28 may be ~€21,300 (capped at inflation). 25% deposit to reserve a place.", "app_fee": "€150", "deadline": "2027-06-30", "deadline_label": "Rolling until June 2027 while places last", "key_dates": "Applications open now · Committees every 2 weeks · Rolling until June 2027", "requirements": "Esade Admissions Test (or SAT ≥1200 / ACT ≥24)|Transcripts|English assessed in the test", "scholarships": "Up to 100% of tuition", "fit": "Business with explicit marketing specialisation at an elite school.", "url": "https://www.esade.edu/bachelor/en/degrees/tuition-fees", "rs_cond": "", "confidence": "Official page", "region": "Western & Southern Europe", "tier_label": "Top European brand", "lang_group": "English", "late": true, "late_reason": "Rolling admissions since September with committees every two weeks — places are already being given out.", "image": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Esade_campus_Sant_Cugat.jpg", "image_credit": "Esade campus, Sant Cugat — photo: Castellbo, CC BY-SA 3.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Esade_campus_Sant_Cugat.jpg", "image_caption": "Esade campus, Sant Cugat"}, {"id": "esade-bbai", "country": "Spain", "city": "Barcelona", "uni": "Esade (Ramon Llull University)", "program": "BSc Business and Artificial Intelligence", "short": "Esade · Business & AI", "language": "English", "route": "International", "focus": "Business + tech", "marketing": "Courses", "tier": 1, "reputation": "Same school.", "tuition_rs": 20500, "tuition_eu": 20500, "tuition_note": "€20,500 (2026-27).", "app_fee": "€150", "deadline": "2027-06-30", "deadline_label": "Rolling until June 2027", "key_dates": "Rolling admissions until June 2027", "requirements": "Esade Admissions Test or SAT/ACT|Transcripts|English assessed in the test", "scholarships": "Up to 100% of tuition", "fit": "Kept because you named it.", "url": "https://www.esade.edu/bachelor/en/programmes/bachelor-in-business-and-artificial-intelligence", "rs_cond": "", "confidence": "Official page", "region": "Western & Southern Europe", "tier_label": "Top European brand", "lang_group": "English", "late": true, "late_reason": "Rolling admissions since September with committees every two weeks — places are already being given out.", "image": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Esade_campus_Sant_Cugat.jpg", "image_credit": "Esade campus, Sant Cugat — photo: Castellbo, CC BY-SA 3.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Esade_campus_Sant_Cugat.jpg", "image_caption": "Esade campus, Sant Cugat"}, {"id": "ie-bba", "country": "Spain", "city": "Madrid / Segovia", "uni": "IE University", "program": "Bachelor in Business Administration (BBA)", "short": "IE · BBA", "language": "English", "route": "International", "focus": "General business", "marketing": "Concentrations incl. marketing", "tier": 1, "reputation": "Triple-crown; very international, strong employer brand.", "tuition_rs": 29880, "tuition_eu": 29880, "tuition_note": "€29,880/yr (2027-28) + one-time €1,200 IE Foundation contribution.", "app_fee": "€150", "deadline": "2027-01-15", "deadline_label": "Round 2: 15 Jan 2027 · Round 3: 5 Mar 2027", "key_dates": "Round 2 15 Jan 2027 (decision 19 Feb) · Round 3 5 Mar 2027 (decision 23 Apr)", "requirements": "IE Admissions Test or SAT/ACT|Interview|Transcripts|English proof", "scholarships": "Financial aid after admission (Round 2 is last for Foundation scholarships)", "fit": "Elite but the most expensive standard BBA here.", "url": "https://www.ie.edu/university/admission/payment-methods/", "rs_cond": "", "confidence": "Official page", "region": "Western & Southern Europe", "tier_label": "Top European brand", "lang_group": "English", "late": true, "late_reason": "Early Round (18 Sep) and Round 1 (6 Nov 2026) are done; places are first-come and earlier rounds have more capacity.", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Santa_Cruz_la_Real_Campus.jpg/1280px-Santa_Cruz_la_Real_Campus.jpg", "image_credit": "IE University, Segovia campus — photo: Coriplus, CC BY-SA 3.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Santa_Cruz_la_Real_Campus.jpg", "image_caption": "IE University, Segovia campus"}, {"id": "nova-mgmt", "country": "Portugal", "city": "Lisbon", "uni": "Nova SBE", "program": "Bachelor's in Management", "short": "Nova SBE · Management", "language": "English", "route": "International student contest", "focus": "General business", "marketing": "Electives", "tier": 1, "reputation": "Triple-crown; one of Europe's fastest-rising business schools.", "tuition_rs": 7500, "tuition_eu": 700, "tuition_note": "Non-EU: €7,500/yr (€750 enrolment deposit deducted). EU: Portuguese public fee ≈€700/yr.", "app_fee": "€70", "deadline": null, "deadline_label": "International-student contest in phases during spring 2027 (check dates)", "key_dates": "International contest phases in 2027 (check) · Decision within 8 weeks · Possible interview", "requirements": "Direct application if you meet Nova's criteria, otherwise via SUPERNOVA foundation|English (TOEFL ~80)|Strong maths", "scholarships": "Need-based and merit scholarships", "fit": "Excellent value for a top-tier brand.", "url": "https://www.novasbe.unl.pt/en/programs/apply/bachelors/international-students", "confidence": "Official pages; 2027 phases not yet published", "rs_cond": "", "region": "Western & Southern Europe", "tier_label": "Top European brand", "lang_group": "English", "late": false, "late_reason": "", "image": "https://upload.wikimedia.org/wikipedia/commons/f/f6/NOVA_School_of_Business_and_Economics%2C_Carcavelos_03.jpg", "image_credit": "Nova SBE, Carcavelos — photo: GualdimG, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:NOVA_School_of_Business_and_Economics,_Carcavelos_03.jpg", "image_caption": "Nova SBE, Carcavelos"}, {"id": "escp-bsc", "country": "France / UK / Spain / Germany / Italy", "city": "Multi-campus (London, Paris, Madrid, Berlin, Turin)", "uni": "ESCP Business School", "program": "Bachelor in Management (BSc)", "short": "ESCP · Bachelor in Management", "language": "English (+ campus languages)", "route": "Direct / UCAS / Common App", "focus": "International business", "marketing": "Courses", "tier": 1, "reputation": "Triple-crown; the original European business school (1819).", "tuition_rs": 26800, "tuition_eu": 20800, "tuition_note": "€20,800 (EU) / €26,800 (non-EU) per year, plus student service costs.", "app_fee": "€80", "deadline": null, "deadline_label": "Rolling rounds (first closed 18 Nov 2026) — check the next round date", "key_dates": "Rolling rounds Nov 2026 – spring 2027; first results before Christmas", "requirements": "High-school diploma|English fluency|Interview|Extracurriculars", "scholarships": "Some merit scholarships", "fit": "Three countries in three years; expensive.", "url": "https://escp.eu/programmes/bachelor-in-management-BSc/apply", "confidence": "Portals + news; next round date to check", "rs_cond": "", "region": "Western & Southern Europe", "tier_label": "Top European brand", "lang_group": "English", "late": true, "late_reason": "First admission round closed 18 Nov 2026.", "image": "https://upload.wikimedia.org/wikipedia/commons/9/96/Escp-Paris.jpg", "image_credit": "ESCP Paris campus — photo: Wikimedia Commons contributor, CC BY-SA 3.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Escp-Paris.jpg", "image_caption": "ESCP Paris campus"}, {"id": "fs-bba", "country": "Germany", "city": "Frankfurt", "uni": "Frankfurt School of Finance & Management", "program": "Bachelor in Business Administration (BSc, English track)", "short": "Frankfurt School · BBA", "language": "English", "route": "International", "focus": "General business", "marketing": "Marketing concentration", "tier": 1, "reputation": "Germany's top private business school; strong finance/consulting placement.", "tuition_rs": 17200, "tuition_eu": 17200, "tuition_note": "€8,600/semester, 7 semesters (+ €100 application, €600 enrolment).", "app_fee": "€100", "deadline": "2027-06-30", "deadline_label": "Rolling; final deadline 30 Jun 2027", "key_dates": "Rolling admissions · Online assessment centre · Final deadline 30 Jun 2027", "requirements": "Online assessment centre: maths test, cognitive test, English test, interview|School certificates", "scholarships": "Scholarships + corporate partner programmes", "fit": "Has a marketing concentration; very employer-focused.", "url": "https://www.frankfurt-school.de/study/bachelor/bachelor-in-business-administration", "rs_cond": "", "confidence": "Official page", "region": "Western & Southern Europe", "tier_label": "Top European brand", "lang_group": "English", "late": true, "late_reason": "Rolling admissions with assessment centres already running for the 2027 intake.", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Frankfurt_School_of_Finance_%26_Management.jpg/1280px-Frankfurt_School_of_Finance_%26_Management.jpg", "image_credit": "Frankfurt School campus — photo: NomadElephant, CC0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Frankfurt_School_of_Finance_%26_Management.jpg", "image_caption": "Frankfurt School campus"}, {"id": "tum-mds", "country": "Germany", "city": "Heilbronn", "uni": "Technical University of Munich (TUM)", "program": "BSc Management and Data Science", "short": "TUM · Management & Data Science", "language": "English", "route": "TUMonline", "focus": "Business + tech", "marketing": "Courses incl. marketing", "tier": 1, "reputation": "Germany's top technical university.", "tuition_rs": 0, "tuition_eu": 0, "tuition_note": "Listed tuition-free at Heilbronn (DAAD); €97 semester fee. TUM non-EU fees rise to €2,300/€3,400 per semester from WS 2027/28 — confirm via TUM's tuition navigator.", "app_fee": "None listed", "deadline": "2027-07-15", "deadline_label": "15 May – 15 Jul 2027", "key_dates": "Application 15 May – 15 Jul 2027 · Two-stage aptitude assessment", "requirements": "Recognised university-entrance qualification|Aptitude assessment|English certificate", "scholarships": "TUM waivers", "fit": "Strong value; more data than marketing.", "url": "https://www.tum.de/en/studies/degree-programs/detail/management-and-data-science", "confidence": "Fee status to confirm", "rs_cond": "", "region": "Western & Southern Europe", "tier_label": "Top European brand", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Bildungscampus_Heilbronn_Western_Entrance.jpg/1280px-Bildungscampus_Heilbronn_Western_Entrance.jpg", "image_credit": "Bildungscampus Heilbronn (TUM Campus Heilbronn) — photo: Kiliansmännle, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Bildungscampus_Heilbronn_Western_Entrance.jpg", "image_caption": "Bildungscampus Heilbronn (TUM Campus Heilbronn)"}, {"id": "rsm-iba", "country": "Netherlands", "city": "Rotterdam", "uni": "Erasmus University Rotterdam (RSM)", "program": "BSc International Business Administration (IBA)", "short": "RSM Rotterdam · IBA", "language": "English", "route": "Studielink", "focus": "International business", "marketing": "Marketing electives/minors", "tier": 1, "reputation": "Triple-crown; one of Europe's top business schools.", "tuition_rs": 15200, "tuition_eu": 2771, "tuition_note": "EEA €2,771 / non-EEA €15,200 (Sept 2027 intake).", "app_fee": "—", "deadline": "2027-01-15", "deadline_label": "Studielink 15 Jan 2027 · OLAF form 31 Jan · ranking 15 Apr", "key_dates": "Studielink by 15 Jan 2027 · OLAF by 31 Jan · Ranking 15 Apr 2027", "requirements": "Numerus fixus: 750 places|Ranking: grades + motivation (25%)|Maths requirement or maths exam|English test unless exempt", "scholarships": "Limited", "fit": "Top brand; cheap only with an EU passport.", "url": "https://www.rsm.nl/nl/education/bachelor/bsc-international-business-administration-iba", "rs_cond": "", "confidence": "Official page", "region": "Western & Southern Europe", "tier_label": "Top European brand", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Rotterdam_School_of_Management_Erasmus_University_Campus_spring.jpg/1280px-Rotterdam_School_of_Management_Erasmus_University_Campus_spring.jpg", "image_credit": "Erasmus University campus, Rotterdam — photo: RSM Erasmus, CC BY-SA 2.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Rotterdam_School_of_Management_Erasmus_University_Campus_spring.jpg", "image_caption": "Erasmus University campus, Rotterdam"}, {"id": "um-ib", "country": "Netherlands", "city": "Maastricht", "uni": "Maastricht University (SBE)", "program": "BSc International Business", "short": "Maastricht · International Business", "language": "English", "route": "Studielink", "focus": "International business", "marketing": "Marketing courses", "tier": 1, "reputation": "Triple-crown; problem-based learning; very international.", "tuition_rs": null, "tuition_eu": 2771, "tuition_note": "EEA ≈€2,771 (2027-28 statutory). Non-EEA fee for 2027-28 not yet published (typically €14–16k).", "app_fee": "Handling fee for non-EU diplomas", "deadline": "2027-01-15", "deadline_label": "15 Jan 2027 (numerus fixus) · ranking 15 Apr", "key_dates": "Complete application by 15 Jan 2027 · Ranking 15 Apr · Pay tuition by 1 Aug", "requirements": "Numerus fixus selection|Maths requirement|CV, grades, International Classroom essay", "scholarships": "UM scholarships (limited)", "fit": "Top-tier and cheap for EU passport holders.", "url": "https://www.maastrichtuniversity.nl/education/bachelor/programmes/international-business/admission-requirements", "rs_cond": "", "confidence": "Official page", "region": "Western & Southern Europe", "tier_label": "Top European brand", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Maastricht_University_-_Faculty_of_Economics.jpg/1280px-Maastricht_University_-_Faculty_of_Economics.jpg", "image_credit": "School of Business and Economics, Maastricht — photo: Kleon3, CC BY-SA 3.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Maastricht_University_-_Faculty_of_Economics.jpg", "image_caption": "School of Business and Economics, Maastricht"}, {"id": "tilburg-iba", "country": "Netherlands", "city": "Tilburg", "uni": "Tilburg University", "program": "BSc International Business Administration", "short": "Tilburg · IBA", "language": "English", "route": "Studielink", "focus": "International business", "marketing": "Marketing electives (strong marketing dept.)", "tier": 2, "reputation": "Strong Dutch business school, known for marketing research.", "tuition_rs": 13400, "tuition_eu": 2694, "tuition_note": "2026-27: EEA €2,694 / non-EEA €13,400.", "app_fee": "—", "deadline": "2027-04-01", "deadline_label": "Non-EEA 1 Apr 2027 · EEA 1 May 2027 (no numerus fixus)", "key_dates": "Non-EEA deadline 1 Apr 2027 · EEA 1 May 2027", "requirements": "Diploma equivalent to Dutch VWO|English IELTS 6.0|Maths level check", "scholarships": "Limited", "fit": "No lottery-style ranking; good marketing faculty.", "url": "https://www.studyinnl.org/dutch-education/studies/international-business-administration-1441-tilburg-university", "confidence": "Study in NL listing; confirm 2027 dates", "rs_cond": "", "region": "Western & Southern Europe", "tier_label": "Strong international / national leader", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/TilburgUniversityCampus_2.jpg/1280px-TilburgUniversityCampus_2.jpg", "image_credit": "Tilburg University campus — photo: Clau Suanne2, Public domain, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:TilburgUniversityCampus_2.jpg", "image_caption": "Tilburg University campus"}, {"id": "rug-ib", "country": "Netherlands", "city": "Groningen", "uni": "University of Groningen", "program": "BSc International Business", "short": "Groningen · International Business", "language": "English", "route": "Studielink", "focus": "International business", "marketing": "Marketing specialisation", "tier": 2, "reputation": "Top-100 university; triple-crown business faculty.", "tuition_rs": 14000, "tuition_eu": 2694, "tuition_note": "2026-27: EEA €2,694 / non-EEA €14,000.", "app_fee": "—", "deadline": "2027-01-15", "deadline_label": "15 Jan 2027 (numerus fixus)", "key_dates": "Studielink by 15 Jan 2027 · Ranking ~15 Apr", "requirements": "Numerus fixus (400–550 places)|Maths requirement|English test", "scholarships": "Limited", "fit": "Solid alternative to RSM/Maastricht.", "url": "https://www.rug.nl/bachelors/international-business/?lang=en", "rs_cond": "", "confidence": "Official page", "region": "Western & Southern Europe", "tier_label": "Strong international / national leader", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Duisenberg_Building.jpg/1280px-Duisenberg_Building.jpg", "image_credit": "Duisenberg Building (Faculty of Economics and Business), Groningen — photo: Choinowski, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Duisenberg_Building.jpg", "image_caption": "Duisenberg Building (Faculty of Economics and Business), Groningen"}, {"id": "uva-ba", "country": "Netherlands", "city": "Amsterdam", "uni": "University of Amsterdam", "program": "BSc Business Administration (English track)", "short": "UvA · Business Administration", "language": "English", "route": "Studielink", "focus": "General business", "marketing": "Marketing courses", "tier": 2, "reputation": "QS top-60 university; Amsterdam Business School is triple-crown.", "tuition_rs": 13900, "tuition_eu": 2694, "tuition_note": "2026-27: EEA €2,694 / non-EEA €13,900.", "app_fee": "—", "deadline": "2027-01-15", "deadline_label": "15 Jan 2027 (numerus fixus, 500 places)", "key_dates": "Studielink by 15 Jan 2027 · Selection 15 Jan – 15 Apr", "requirements": "Numerus fixus selection|Maths and English requirements", "scholarships": "Limited", "fit": "Amsterdam brand; same Jan deadline as RSM.", "url": "https://www.uva.nl/en/bachelors/bachelorsprogrammes/business-administration", "rs_cond": "", "confidence": "Official page", "region": "Western & Southern Europe", "tier_label": "Strong international / national leader", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Roeterseiland_campus_of_the_University_of_Amsterdam_%28September_2023%29.jpg/1280px-Roeterseiland_campus_of_the_University_of_Amsterdam_%28September_2023%29.jpg", "image_credit": "Roeterseiland campus, UvA — photo: Kismenők, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Roeterseiland_campus_of_the_University_of_Amsterdam_(September_2023).jpg", "image_caption": "Roeterseiland campus, UvA"}, {"id": "cbs-ib", "country": "Denmark", "city": "Copenhagen", "uni": "Copenhagen Business School (CBS)", "program": "BSc International Business", "short": "CBS · International Business", "language": "English", "route": "optagelse.dk", "focus": "International business", "marketing": "Courses", "tier": 1, "reputation": "Triple-crown; CBS's most competitive bachelor (12.2 GPA in quota 1).", "tuition_rs": 13000, "tuition_eu": 0, "tuition_note": "EU free; non-EU €6,500/semester.", "app_fee": "€100 (non-EU)", "deadline": "2027-03-15", "deadline_label": "15 Mar 2027, 12:00 CET", "key_dates": "Application on optagelse.dk by 15 Mar 2027 12:00 CET", "requirements": "English level A + English B ≥6.0 equivalent (IELTS/TOEFL don't count for the specific requirement)|Maths level B|Quota 2: motivation + activities|Non-EU: all requirements documented by 15 Mar", "scholarships": "Very limited", "fit": "Elite; free with an EU passport.", "url": "https://www.cbs.dk/en/study/bachelor/admission/how-to-apply/selection-quotas", "rs_cond": "", "confidence": "Official page", "region": "Nordics", "tier_label": "Top European brand", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Copenhagen_Business_School%2C_Solbjerg_Plads.jpg/1280px-Copenhagen_Business_School%2C_Solbjerg_Plads.jpg", "image_credit": "CBS, Solbjerg Plads — photo: Leif Jørgensen, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Copenhagen_Business_School,_Solbjerg_Plads.jpg", "image_caption": "CBS, Solbjerg Plads"}, {"id": "cbs-dm", "country": "Denmark", "city": "Copenhagen", "uni": "Copenhagen Business School (CBS)", "program": "BSc Business Administration and Digital Management", "short": "CBS · Digital Management", "language": "English", "route": "optagelse.dk", "focus": "Business + tech", "marketing": "Digital marketing courses", "tier": 1, "reputation": "Same school.", "tuition_rs": 13000, "tuition_eu": 0, "tuition_note": "EU free; non-EU €6,500/semester.", "app_fee": "€100 (non-EU)", "deadline": "2027-03-15", "deadline_label": "15 Mar 2027, 12:00 CET", "key_dates": "Application by 15 Mar 2027", "requirements": "English A + B ≥6.0 equivalent|Maths B|Quota 2 motivation", "scholarships": "Very limited", "fit": "Business built around digital — fits your background.", "url": "https://www.cbs.dk/en/study-programmes/bachelor-programmes/bsc-business-administration-and-digital-management", "rs_cond": "", "confidence": "Official page", "region": "Nordics", "tier_label": "Top European brand", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Copenhagen_Business_School%2C_Solbjerg_Plads.jpg/1280px-Copenhagen_Business_School%2C_Solbjerg_Plads.jpg", "image_credit": "CBS, Solbjerg Plads — photo: Leif Jørgensen, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Copenhagen_Business_School,_Solbjerg_Plads.jpg", "image_caption": "CBS, Solbjerg Plads"}, {"id": "sse-be", "country": "Sweden", "city": "Stockholm", "uni": "Stockholm School of Economics (SSE)", "program": "BSc Business and Economics", "short": "SSE · Business & Economics", "language": "English", "route": "UniversityAdmissions.se + SSE portal", "focus": "General business", "marketing": "Marketing courses", "tier": 1, "reputation": "Scandinavia's most prestigious business school.", "tuition_rs": 10500, "tuition_eu": 0, "tuition_note": "EU free; non-EU about SEK 120,000/yr (≈€10,500).", "app_fee": "SEK 900 (non-EU, via UniversityAdmissions)", "deadline": "2027-01-15", "deadline_label": "15 Jan 2027 · documents 1 Feb · digital interviews mid-Feb", "key_dates": "International deadline 15 Jan 2027 · Documents/predicted grades 1 Feb · Interviews mid-Feb · Reply to offer 9 May · Note: an optional early round for applicants who already finished school closed in early Nov", "requirements": "Two applications (UniversityAdmissions + SSE Full Fabric)|ITB-Business test or SAT/ACT|Predicted/final grades|English test if needed|Digital interview", "scholarships": "Several for non-EU", "fit": "Elite; free with an EU passport.", "url": "https://www.hhs.se/en/education/bsc/admission/international-applicant/international-predicted-grades", "rs_cond": "", "confidence": "Official page", "region": "Nordics", "tier_label": "Top European brand", "lang_group": "English", "late": false, "late_reason": "", "image": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Sse_north_side.jpg", "image_credit": "Stockholm School of Economics, north side — photo: Unknown author, CC BY-SA 3.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Sse_north_side.jpg", "image_caption": "Stockholm School of Economics, north side"}, {"id": "jibs-im", "country": "Sweden", "city": "Jönköping", "uni": "Jönköping International Business School (JIBS)", "program": "Bachelor in International Marketing", "short": "JIBS · International Marketing", "language": "English", "route": "UniversityAdmissions.se / JU direct", "focus": "Marketing-focused", "marketing": "Core of the degree", "tier": 2, "reputation": "Well-known Swedish business school with strong international accreditation.", "tuition_rs": 10000, "tuition_eu": 0, "tuition_note": "EU free; non-EU about SEK 57,500 per semester (≈€10,000/yr).", "app_fee": "SEK 900 (non-EU)", "deadline": "2027-01-15", "deadline_label": "15 Jan 2027 (UniversityAdmissions); JU direct application may stay open longer", "key_dates": "International round deadline 15 Jan 2027", "requirements": "General entry + Maths 3b/3c, Civics, English 6 equivalents", "scholarships": "JU scholarships for non-EU", "fit": "A genuine marketing bachelor with a strong school behind it.", "url": "https://ju.se/en/study-at-ju/our-programmes/bachelor-programmes/international-marketing-autumn-2027-ku102.html", "confidence": "Official page; fee uses sister programme", "rs_cond": "", "region": "Nordics", "tier_label": "Strong international / national leader", "lang_group": "English", "late": false, "late_reason": "", "image": "https://upload.wikimedia.org/wikipedia/commons/8/89/JIBS.jpg", "image_credit": "Jönköping International Business School — photo: NazukeKeli, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:JIBS.jpg", "image_caption": "Jönköping International Business School"}, {"id": "aalto-ib", "country": "Finland", "city": "Espoo (Otaniemi)", "uni": "Aalto University School of Business", "program": "Bachelor's Programme in International Business (BSc + MSc)", "short": "Aalto · International Business", "language": "English", "route": "studyinfo.fi", "focus": "International business", "marketing": "Courses", "tier": 1, "reputation": "Triple-crown; Finland's top business school. Programme moved from Mikkeli to Otaniemi in 2026.", "tuition_rs": 12000, "tuition_eu": 0, "tuition_note": "EU free; non-EU €12,000/yr (bachelor) then €15,000/yr (master). 100% waivers for top non-EU applicants.", "app_fee": "None", "deadline": "2027-01-22", "deadline_label": "7 – 22 Jan 2027", "key_dates": "Application 7 – 22 Jan 2027 on studyinfo.fi", "requirements": "General eligibility|Ranking per programme criteria (grades/tests)|English proficiency", "scholarships": "Aalto Excellence Scholarship (up to 100%)", "fit": "Comes with a guaranteed master's place.", "url": "https://www.aalto.fi/en/admission-services/applying-to-bachelors-programmes", "rs_cond": "", "confidence": "Official page", "region": "Nordics", "tier_label": "Top European brand", "lang_group": "English", "late": false, "late_reason": "", "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Aalto_University_School_of_Business_entrance_at_V%C3%A4re.jpg/1280px-Aalto_University_School_of_Business_entrance_at_V%C3%A4re.jpg", "image_credit": "Aalto School of Business, Väre building — photo: Aatu Dorochenko, CC BY-SA 4.0, via Wikimedia Commons", "image_page": "https://commons.wikimedia.org/wiki/File:Aalto_University_School_of_Business_entrance_at_V%C3%A4re.jpg", "image_caption": "Aalto School of Business, Väre building"}], "deadlines": [{"key": "rsm-iba|2027-01-15|1", "date": "2027-01-15", "program_id": "rsm-iba", "uni": "Erasmus RSM", "event": "Studielink deadline (numerus fixus)", "note": ""}, {"key": "um-ib|2027-01-15|2", "date": "2027-01-15", "program_id": "um-ib", "uni": "Maastricht", "event": "Application deadline (numerus fixus)", "note": ""}, {"key": "rug-ib|2027-01-15|3", "date": "2027-01-15", "program_id": "rug-ib", "uni": "Groningen", "event": "Application deadline (numerus fixus)", "note": ""}, {"key": "uva-ba|2027-01-15|4", "date": "2027-01-15", "program_id": "uva-ba", "uni": "UvA", "event": "Application deadline (numerus fixus)", "note": ""}, {"key": "sse-be|2027-01-15|5", "date": "2027-01-15", "program_id": "sse-be", "uni": "SSE Stockholm", "event": "International application deadline", "note": ""}, {"key": "jibs-im|2027-01-15|6", "date": "2027-01-15", "program_id": "jibs-im", "uni": "JIBS", "event": "International round deadline", "note": ""}, {"key": "corvinus-ib|2027-01-20|8", "date": "2027-01-20", "program_id": "corvinus-ib", "uni": "Corvinus", "event": "Last early-bird round", "note": ""}, {"key": "aalto-ib|2027-01-22|10", "date": "2027-01-22", "program_id": "aalto-ib", "uni": "Aalto", "event": "Application period closes", "note": ""}, {"key": "rsm-iba|2027-01-31|12", "date": "2027-01-31", "program_id": "rsm-iba", "uni": "Erasmus RSM", "event": "OLAF form deadline", "note": ""}, {"key": "corvinus-gm-hu|2027-02-15|13", "date": "2027-02-15", "program_id": "corvinus-gm-hu", "uni": "felvi.hu (Hungary)", "event": "General admission deadline (expected)", "note": "Your free-place route: Corvinus, BGE, SZTE Hungarian-taught + Corvinus English programmes. Same date to register for May érettségi exams"}, {"key": "cbs-ib|2027-03-15|15", "date": "2027-03-15", "program_id": "cbs-ib", "uni": "CBS", "event": "Application deadline (12:00 CET)", "note": ""}, {"key": "lj-seb|2027-03-18|16", "date": "2027-03-18", "program_id": "lj-seb", "uni": "Slovenia (Ljubljana, Maribor)", "event": "First application period closes (expected)", "note": "Opens ~18 Feb"}, {"key": "luiss-ba|2027-03-24|17", "date": "2027-03-24", "program_id": "luiss-ba", "uni": "LUISS", "event": "Certification-route deadline", "note": ""}, {"key": "tilburg-iba|2027-04-01|18", "date": "2027-04-01", "program_id": "tilburg-iba", "uni": "Tilburg", "event": "Non-EEA deadline", "note": ""}, {"key": "hsg|2027-04-30|19", "date": "2027-04-30", "program_id": "hsg", "uni": "HSG St. Gallen", "event": "Main application deadline (check)", "note": ""}, {"key": "bge-cm-en|2027-04-30|20", "date": "2027-04-30", "program_id": "bge-cm-en", "uni": "BGE", "event": "Early-bird payment (10% off)", "note": ""}, {"key": "debrecen-cm|2027-05-15|21", "date": "2027-05-15", "program_id": "debrecen-cm", "uni": "Debrecen", "event": "Application deadline", "note": ""}, {"key": "szte-cs|2027-05-15|22", "date": "2027-05-15", "program_id": "szte-cs", "uni": "SZTE", "event": "Computer Science deadline (expected)", "note": ""}, {"key": "wu-bbe|2027-05-24|23", "date": "2027-05-24", "program_id": "wu-bbe", "uni": "WU Vienna", "event": "Registration closes", "note": ""}, {"key": "corvinus-ib|2027-05-24|24", "date": "2027-05-24", "program_id": "corvinus-ib", "uni": "Corvinus", "event": "Final deadline, visa-bearing nationals", "note": ""}, {"key": "kozminski-bim|2027-05-30|25", "date": "2027-05-30", "program_id": "kozminski-bim", "uni": "Kozminski", "event": "First intake deadline", "note": ""}, {"key": "szte-bam|2027-05-31|26", "date": "2027-05-31", "program_id": "szte-bam", "uni": "SZTE", "event": "Business Administration deadline", "note": ""}, {"key": "bge-cm-en|2027-05-31|27", "date": "2027-05-31", "program_id": "bge-cm-en", "uni": "BGE", "event": "Non-EU deadline", "note": ""}, {"key": "pecs-bam|2027-05-31|28", "date": "2027-05-31", "program_id": "pecs-bam", "uni": "Pécs", "event": "Application deadline (brochure)", "note": ""}, {"key": "vse-bba|2027-06-10|29", "date": "2027-06-10", "program_id": "vse-bba", "uni": "VŠE Prague", "event": "BBA application deadline", "note": ""}, {"key": "bg-fon|2027-06-23|30", "date": "2027-06-23", "program_id": "bg-fon", "uni": "University of Belgrade", "event": "Application window closes (expected)", "note": "EKOF, FON; exams ~24–30 Jun"}, {"key": "wu-bbe|2027-07-07|33", "date": "2027-07-07", "program_id": "wu-bbe", "uni": "WU Vienna", "event": "Entrance exam in Vienna", "note": ""}, {"key": "tum-mds|2027-07-15|34", "date": "2027-07-15", "program_id": "tum-mds", "uni": "TUM", "event": "Application window closes", "note": ""}, {"key": "sgh-gbfg|2027-07-23|35", "date": "2027-07-23", "program_id": "sgh-gbfg", "uni": "SGH Warsaw", "event": "Registration closes (expected)", "note": ""}, {"key": "corvinus-ib|2027-08-12|36", "date": "2027-08-12", "program_id": "corvinus-ib", "uni": "Corvinus", "event": "Final deadline, non-visa nationals", "note": ""}]};</script>
+<script>window.__loadData();</script>
+</body>
+</html>
